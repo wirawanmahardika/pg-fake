@@ -9,17 +9,20 @@ import (
 
 templ CheckoutPage(v CheckoutView, errMsg string) {
 	@layouts.Base("Pembayaran " + v.OrderID) {
-		<div class="min-h-screen bg-zinc-100 py-6 px-4 flex flex-col items-center justify-center">
+		<div class="min-h-screen bg-gradient-to-br from-zinc-100 via-zinc-50 to-zinc-100 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950 py-6 px-4 flex flex-col items-center justify-center">
 			<div class="w-full max-w-md space-y-4">
 				<!-- Snap Header Card -->
-				@components.Card("overflow-hidden") {
-					<div class="bg-zinc-900 text-white p-5 space-y-3">
+				@components.Card("overflow-hidden shadow-lg border-zinc-200/90 dark:border-zinc-800") {
+					<div class="bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-800 text-white p-5 space-y-3">
 						<div class="flex items-center justify-between">
 							<div class="flex items-center gap-2">
-								<span class="inline-flex h-6 w-6 items-center justify-center rounded bg-white/15 text-[11px] font-bold">PG</span>
-								<span class="text-sm font-medium text-zinc-100">{ v.MerchantName }</span>
+								<span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 text-xs font-bold">PG</span>
+								<span class="text-sm font-semibold text-zinc-100">{ v.MerchantName }</span>
 							</div>
-							<span class="rounded bg-amber-400/20 px-2 py-0.5 text-[10px] font-semibold text-amber-300">FAKE SANDBOX</span>
+							<span class="inline-flex items-center gap-1 rounded-full border border-amber-400/30 bg-amber-400/15 px-2.5 py-0.5 text-[10px] font-semibold text-amber-300">
+								<span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+								FAKE SANDBOX
+							</span>
 						</div>
 						<div class="flex items-baseline justify-between pt-1">
 							<div>

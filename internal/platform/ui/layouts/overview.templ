@@ -18,50 +18,74 @@ type OverviewStats struct {
 templ OverviewPage(s OverviewStats) {
 	@Dashboard("Overview", "dashboard") {
 		<div class="space-y-6">
-			<div>
-				<h2 class="text-2xl font-semibold tracking-tight text-zinc-900">Overview</h2>
-				<p class="text-sm text-zinc-500">Ringkasan aktivitas fake payment gateway dan panduan cepat integrasi Midtrans.</p>
+			<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+				<div>
+					<h2 class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">Overview</h2>
+					<p class="text-sm text-zinc-500 dark:text-zinc-400">Ringkasan aktivitas fake payment gateway dan panduan cepat integrasi Midtrans.</p>
+				</div>
+				<div class="flex flex-wrap items-center gap-2">
+					<a href="/admin/merchants" class="inline-flex items-center rounded-lg bg-zinc-900 dark:bg-zinc-100 px-3.5 py-2 text-xs font-medium text-white dark:text-zinc-900 shadow-xs hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors">
+						Kelola Merchants
+					</a>
+					<a href="/admin/transactions" class="inline-flex items-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2 text-xs font-medium text-zinc-700 dark:text-zinc-200 shadow-xs hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors">
+						Lihat Transaksi
+					</a>
+					<a href="/admin/docs" class="inline-flex items-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2 text-xs font-medium text-zinc-700 dark:text-zinc-200 shadow-xs hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors">
+						Dokumentasi
+					</a>
+				</div>
 			</div>
 
 			<div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
-				@statCard("Merchants", s.Merchants, "text-zinc-900")
-				@statCard("Total Transaksi", s.TotalTx, "text-zinc-900")
-				@statCard("Pending / Created", s.Pending, "text-amber-600")
-				@statCard("Settlement", s.Settlement, "text-emerald-600")
-				@statCard("Deny / Cancel / Expire", s.Failed, "text-red-600")
+				@statCard("Merchants", s.Merchants, "text-zinc-900 dark:text-zinc-100", "border-t-zinc-900 dark:border-t-zinc-100")
+				@statCard("Total Transaksi", s.TotalTx, "text-zinc-900 dark:text-zinc-100", "border-t-zinc-400 dark:border-t-zinc-500")
+				@statCard("Pending / Created", s.Pending, "text-amber-600 dark:text-amber-400", "border-t-amber-500")
+				@statCard("Settlement", s.Settlement, "text-emerald-600 dark:text-emerald-400", "border-t-emerald-500")
+				@statCard("Deny / Cancel / Expire", s.Failed, "text-red-600 dark:text-red-400", "border-t-red-500")
 			</div>
 
 			@components.Card("p-6 space-y-4") {
-				<div>
-					<h3 class="text-base font-semibold text-zinc-900">Integrasi Cepat (Midtrans-Compatible)</h3>
-					<p class="text-xs text-zinc-500 mt-0.5">Gunakan endpoint berikut di aplikasi portofolio Anda dengan Basic Auth Server Key.</p>
+				<div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+					<div>
+						<h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">Integrasi Cepat (Midtrans-Compatible)</h3>
+						<p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Gunakan endpoint berikut di aplikasi portofolio Anda dengan Basic Auth Server Key.</p>
+					</div>
+					<a href="/admin/docs" class="text-xs font-medium text-zinc-900 dark:text-zinc-200 hover:underline">Lihat panduan lengkap -&gt;</a>
 				</div>
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-					<div class="rounded-lg border border-zinc-200 bg-zinc-50 p-3.5 space-y-1">
-						<div class="font-semibold text-zinc-700">Snap API Endpoint</div>
-						<code class="block font-mono text-zinc-900">POST { s.BaseURL }/snap/v1/transactions</code>
-					</div>
-					<div class="rounded-lg border border-zinc-200 bg-zinc-50 p-3.5 space-y-1">
-						<div class="font-semibold text-zinc-700">Core API Endpoint</div>
-						<code class="block font-mono text-zinc-900">POST { s.BaseURL }/v2/charge</code>
-					</div>
-					<div class="rounded-lg border border-zinc-200 bg-zinc-50 p-3.5 space-y-1">
-						<div class="font-semibold text-zinc-700">Status / Cancel / Expire</div>
-						<code class="block font-mono text-zinc-900">GET { s.BaseURL }/v2/&#123;order_id&#125;/status</code>
-					</div>
-					<div class="rounded-lg border border-zinc-200 bg-zinc-50 p-3.5 space-y-1">
-						<div class="font-semibold text-zinc-700">Snap.js Popup (Opsional)</div>
-						<code class="block font-mono text-zinc-900">&lt;script src="{ s.BaseURL }/snap/snap.js"&gt;&lt;/script&gt;</code>
-					</div>
+					@endpointCard("POST", "Snap API Endpoint", s.BaseURL+"/snap/v1/transactions")
+					@endpointCard("POST", "Core API Endpoint", s.BaseURL+"/v2/charge")
+					@endpointCard("GET", "Status / Cancel / Expire", s.BaseURL+"/v2/{order_id}/status")
+					@endpointCard("JS", "Snap.js Popup (Opsional)", s.BaseURL+"/snap/snap.js")
 				</div>
 			}
 		</div>
 	}
 }
 
-templ statCard(label string, value int64, valueClass string) {
-	@components.Card("p-4 space-y-1") {
-		<div class="text-xs font-medium text-zinc-500">{ label }</div>
-		<div class={ "text-2xl font-bold tracking-tight " + valueClass }>{ fmt.Sprintf("%d", value) }</div>
+templ statCard(label string, value int64, valueClass string, accentBorder string) {
+	@components.Card("p-4 space-y-1.5 border-t-2 " + accentBorder + " hover:shadow-sm transition-shadow") {
+		<div class="text-xs font-medium text-zinc-500 dark:text-zinc-400">{ label }</div>
+		<div class={ "text-2xl font-bold tracking-tight tabular-nums " + valueClass }>{ fmt.Sprintf("%d", value) }</div>
 	}
+}
+
+templ endpointCard(method string, title string, url string) {
+	<div x-data="{ copied: false }" class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-950/60 p-3.5 space-y-1.5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors">
+		<div class="flex items-center justify-between gap-2">
+			<div class="flex items-center gap-2">
+				<span class="rounded bg-zinc-900 dark:bg-zinc-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white dark:text-zinc-900">{ method }</span>
+				<span class="font-semibold text-zinc-700 dark:text-zinc-300">{ title }</span>
+			</div>
+			<button
+				type="button"
+				@click="if (navigator.clipboard) { navigator.clipboard.writeText($refs.ep.textContent); copied = true; setTimeout(() => copied = false, 1500); }"
+				class="rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2 py-0.5 text-[10px] font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+			>
+				<span x-show="!copied">Copy</span>
+				<span x-show="copied" x-cloak class="text-emerald-600 dark:text-emerald-400">Copied!</span>
+			</button>
+		</div>
+		<code x-ref="ep" class="block font-mono text-zinc-900 dark:text-zinc-100 break-all">{ url }</code>
+	</div>
 }

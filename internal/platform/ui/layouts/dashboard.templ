@@ -2,46 +2,67 @@ package layouts
 
 templ Dashboard(title string, activeNav string) {
 	@Base(title) {
-		<div class="min-h-screen flex bg-zinc-50" x-data="{ mobileMenu: false }">
+		<div class="min-h-screen flex bg-zinc-50 dark:bg-zinc-950" x-data="{ mobileMenu: false, dark: document.documentElement.classList.contains('dark') }">
 			<!-- Sidebar Desktop -->
-			<aside class="hidden md:flex md:w-64 md:flex-col border-r border-zinc-200 bg-white">
-				<div class="flex h-14 items-center border-b border-zinc-200 px-6">
-					<a href="/admin" class="flex items-center gap-2 font-semibold tracking-tight text-zinc-900">
-						<span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-zinc-900 text-xs font-bold text-white">PG</span>
+			<aside class="hidden md:flex md:w-64 md:flex-col border-r border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+				<div class="flex h-14 items-center justify-between border-b border-zinc-200/80 dark:border-zinc-800 px-5">
+					<a href="/admin" class="flex items-center gap-2.5 font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+						<span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-zinc-900 dark:bg-zinc-100 text-xs font-bold text-white dark:text-zinc-900 shadow-xs">PG</span>
 						<span>pg-fake</span>
-						<span class="ml-1 rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600">SANDBOX</span>
 					</a>
+					<span class="inline-flex items-center gap-1 rounded-full border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+						<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+						SANDBOX
+					</span>
 				</div>
-				<nav class="flex-1 space-y-1 p-4 text-sm">
+				<nav class="flex-1 space-y-1 p-3 text-sm">
 					<a
 						href="/admin"
 						class={ navClass(activeNav == "dashboard") }
 					>
-						Overview
+						<svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+							<rect width="7" height="9" x="3" y="3" rx="1"></rect>
+							<rect width="7" height="5" x="14" y="3" rx="1"></rect>
+							<rect width="7" height="9" x="14" y="12" rx="1"></rect>
+							<rect width="7" height="5" x="3" y="16" rx="1"></rect>
+						</svg>
+						<span>Overview</span>
 					</a>
 					<a
 						href="/admin/merchants"
 						class={ navClass(activeNav == "merchants") }
 					>
-						Merchants
+						<svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M3 7l1.664-3.328A2 2 0 016.453 2.5h11.094a2 2 0 011.789 1.172L21 7M3 7v11a2 2 0 002 2h14a2 2 0 002-2V7M3 7h18M9 12h6"></path>
+						</svg>
+						<span>Merchants</span>
 					</a>
 					<a
 						href="/admin/transactions"
 						class={ navClass(activeNav == "transactions") }
 					>
-						Transactions
+						<svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+						</svg>
+						<span>Transactions</span>
 					</a>
 					<a
 						href="/admin/docs"
 						class={ navClass(activeNav == "docs") }
 					>
-						Documentation
+						<svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+						</svg>
+						<span>Documentation</span>
 					</a>
 				</nav>
-				<div class="border-t border-zinc-200 p-4">
+				<div class="border-t border-zinc-200/80 dark:border-zinc-800 p-3">
 					<form method="POST" action="/admin/logout">
-						<button type="submit" class="w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-left text-sm font-medium text-zinc-700 hover:bg-zinc-100 transition-colors cursor-pointer">
-							Keluar
+						<button type="submit" class="flex w-full items-center gap-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-left text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer">
+							<svg class="h-4 w-4 text-zinc-500 dark:text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+							</svg>
+							<span>Keluar</span>
 						</button>
 					</form>
 				</div>
@@ -49,27 +70,44 @@ templ Dashboard(title string, activeNav string) {
 
 			<!-- Main Content -->
 			<div class="flex-1 flex flex-col min-w-0">
-				<header class="flex h-14 items-center justify-between border-b border-zinc-200 bg-white px-4 md:px-8">
+				<header class="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-zinc-200/80 dark:border-zinc-800 bg-white/85 dark:bg-zinc-900/85 backdrop-blur-md px-4 md:px-8">
 					<div class="flex items-center gap-3">
 						<button
 							type="button"
 							@click="mobileMenu = !mobileMenu"
-							class="md:hidden rounded-md border border-zinc-200 p-2 text-zinc-600 hover:bg-zinc-100"
+							class="md:hidden rounded-md border border-zinc-200 dark:border-zinc-700 p-2 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
 							aria-label="Toggle Menu"
 						>
 							<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
 							</svg>
 						</button>
-						<h1 class="text-sm font-semibold text-zinc-900">{ title }</h1>
+						<h1 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{ title }</h1>
 					</div>
-					<div class="text-xs text-zinc-500">
-						Midtrans-Compatible Fake Gateway
+					<div class="flex items-center gap-2">
+						<a href="/admin/docs" class="hidden sm:inline-flex items-center gap-1 rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
+							API Docs
+						</a>
+						<button
+							type="button"
+							@click="dark = window.toggleTheme()"
+							class="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
+							aria-label="Toggle Dark Mode"
+						>
+							<svg x-show="!dark" class="h-3.5 w-3.5 text-zinc-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+							</svg>
+							<svg x-show="dark" x-cloak class="h-3.5 w-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+							</svg>
+							<span x-text="dark ? 'Light' : 'Dark'"></span>
+						</button>
+						<span class="hidden lg:inline text-xs text-zinc-500 dark:text-zinc-400">Midtrans-Compatible Gateway</span>
 					</div>
 				</header>
 
 				<!-- Mobile Nav -->
-				<div x-show="mobileMenu" x-cloak class="md:hidden border-b border-zinc-200 bg-white px-4 py-3 space-y-1 text-sm">
+				<div x-show="mobileMenu" x-cloak class="md:hidden border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-3 space-y-1 text-sm">
 					<a href="/admin" class={ navClass(activeNav == "dashboard") }>Overview</a>
 					<a href="/admin/merchants" class={ navClass(activeNav == "merchants") }>Merchants</a>
 					<a href="/admin/transactions" class={ navClass(activeNav == "transactions") }>Transactions</a>
@@ -86,7 +124,7 @@ templ Dashboard(title string, activeNav string) {
 
 func navClass(active bool) string {
 	if active {
-		return "block rounded-md bg-zinc-900 px-3 py-2 font-medium text-white"
+		return "flex items-center gap-2.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-3 py-2 font-medium text-white dark:text-zinc-900 shadow-xs"
 	}
-	return "block rounded-md px-3 py-2 font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 transition-colors"
+	return "flex items-center gap-2.5 rounded-lg px-3 py-2 font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
 }

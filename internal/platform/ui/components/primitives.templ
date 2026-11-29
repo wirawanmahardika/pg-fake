@@ -4,23 +4,23 @@ package components
 templ Badge(text string, variant string) {
 	switch variant {
 		case "success":
-			<span class="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+			<span class="inline-flex items-center rounded-full border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
 				{ text }
 			</span>
 		case "warning":
-			<span class="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700">
+			<span class="inline-flex items-center rounded-full border border-amber-200 dark:border-amber-800/70 bg-amber-50 dark:bg-amber-950/60 px-2.5 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-300">
 				{ text }
 			</span>
 		case "destructive":
-			<span class="inline-flex items-center rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 text-xs font-medium text-red-700">
+			<span class="inline-flex items-center rounded-full border border-red-200 dark:border-red-800/70 bg-red-50 dark:bg-red-950/60 px-2.5 py-0.5 text-xs font-medium text-red-700 dark:text-red-300">
 				{ text }
 			</span>
 		case "secondary":
-			<span class="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700">
+			<span class="inline-flex items-center rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:text-zinc-300">
 				{ text }
 			</span>
 		default:
-			<span class="inline-flex items-center rounded-full border border-zinc-200 bg-white px-2.5 py-0.5 text-xs font-medium text-zinc-900">
+			<span class="inline-flex items-center rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2.5 py-0.5 text-xs font-medium text-zinc-900 dark:text-zinc-100">
 				{ text }
 			</span>
 	}
@@ -44,7 +44,7 @@ templ StatusBadge(status string) {
 
 // Card renders a shadcn-style card container.
 templ Card(class string) {
-	<div class={ "rounded-xl border border-zinc-200 bg-white text-zinc-950 shadow-xs " + class }>
+	<div class={ "rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-950 dark:text-zinc-50 shadow-xs " + class }>
 		{ children... }
 	</div>
 }
@@ -52,7 +52,7 @@ templ Card(class string) {
 // AlertError renders an inline error banner.
 templ AlertError(message string) {
 	if message != "" {
-		<div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+		<div class="rounded-lg border border-red-200 dark:border-red-900/70 bg-red-50 dark:bg-red-950/50 px-4 py-3 text-sm text-red-700 dark:text-red-300">
 			{ message }
 		</div>
 	}
@@ -61,7 +61,7 @@ templ AlertError(message string) {
 // AlertSuccess renders an inline success banner.
 templ AlertSuccess(message string) {
 	if message != "" {
-		<div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+		<div class="rounded-lg border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50 dark:bg-emerald-950/50 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300">
 			{ message }
 		</div>
 	}

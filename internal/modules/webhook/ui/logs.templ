@@ -26,19 +26,19 @@ templ WebhookLogsSection(txID string, logs []WebhookLogView) {
 		@components.Card("p-5 space-y-4") {
 			<div class="flex items-center justify-between">
 				<div>
-					<h3 class="text-sm font-semibold text-zinc-900">Webhook Delivery Logs</h3>
-					<p class="text-xs text-zinc-500">Riwayat notifikasi HTTP POST ke server merchant beserta tombol retry manual.</p>
+					<h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Webhook Delivery Logs</h3>
+					<p class="text-xs text-zinc-500 dark:text-zinc-400">Riwayat notifikasi HTTP POST ke server merchant beserta tombol retry manual.</p>
 				</div>
 			</div>
 
 			if len(logs) == 0 {
-				<div class="rounded-lg border border-dashed border-zinc-200 p-6 text-center text-xs text-zinc-500">
+				<div class="rounded-lg border border-dashed border-zinc-200 dark:border-zinc-700 p-6 text-center text-xs text-zinc-500 dark:text-zinc-400">
 					Belum ada log webhook (pastikan Notification URL merchant sudah diisi).
 				</div>
 			} else {
 				<div class="space-y-3">
 					for _, l := range logs {
-						<div class="rounded-lg border border-zinc-200 p-3.5 space-y-2" x-data="{ openPayload: false }">
+						<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 p-3.5 space-y-2" x-data="{ openPayload: false }">
 							<div class="flex flex-wrap items-center justify-between gap-2">
 								<div class="flex items-center gap-2 text-xs">
 									if l.IsSuccess {
@@ -48,18 +48,18 @@ templ WebhookLogsSection(txID string, logs []WebhookLogView) {
 									} else {
 										@components.Badge("Network Error", "destructive")
 									}
-									<span class="font-medium text-zinc-900">Event: { l.EventStatus }</span>
+									<span class="font-medium text-zinc-900 dark:text-zinc-100">Event: { l.EventStatus }</span>
 									<span class="text-zinc-400">&bull;</span>
-									<span class="text-zinc-500">Attempt #{ fmt.Sprintf("%d", l.Attempt) }</span>
+									<span class="text-zinc-500 dark:text-zinc-400">Attempt #{ fmt.Sprintf("%d", l.Attempt) }</span>
 									<span class="text-zinc-400">&bull;</span>
-									<span class="text-zinc-500">{ fmt.Sprintf("%d ms", l.LatencyMs) }</span>
+									<span class="text-zinc-500 dark:text-zinc-400">{ fmt.Sprintf("%d ms", l.LatencyMs) }</span>
 								</div>
 								<div class="flex items-center gap-2">
 									<span class="text-[11px] text-zinc-400">{ l.CreatedAt.Format("02 Jan 15:04:05") }</span>
 									<button
 										type="button"
 										@click="openPayload = !openPayload"
-										class="rounded border border-zinc-200 bg-white px-2 py-1 text-[11px] font-medium text-zinc-700 hover:bg-zinc-100 cursor-pointer"
+										class="rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2 py-1 text-[11px] font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700 cursor-pointer"
 									>
 										<span x-text="openPayload ? 'Tutup JSON' : 'Lihat JSON'"></span>
 									</button>

@@ -5,55 +5,65 @@ import "github.com/wirawan/pg-fake/internal/platform/ui/components"
 templ DocsPage(baseURL string) {
 	@Dashboard("Documentation", "docs") {
 		<div class="space-y-8" x-data="{ tab: 'curl' }">
-			<!-- Header -->
-			<div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-				<div>
-					<div class="flex items-center gap-2">
-						<h2 class="text-2xl font-bold tracking-tight text-zinc-900">Panduan Penggunaan pg-fake</h2>
-						@components.Badge("Midtrans-Compatible", "secondary")
+			<!-- Header Hero -->
+			<div class="rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-800 p-6 md:p-8 text-white shadow-sm">
+				<div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+					<div class="space-y-2">
+						<div class="flex flex-wrap items-center gap-2">
+							<span class="inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+								Midtrans-Compatible
+							</span>
+							<span class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-zinc-200">
+								Snap API + Core API v2
+							</span>
+						</div>
+						<h2 class="text-2xl md:text-3xl font-bold tracking-tight">Panduan Penggunaan pg-fake</h2>
+						<p class="max-w-2xl text-sm text-zinc-300">
+							Dokumentasi lengkap integrasi Snap API, Core API, Snap.js popup, Simulator Checkout, dan verifikasi Webhook untuk aplikasi portofolio Anda.
+						</p>
 					</div>
-					<p class="mt-1 text-sm text-zinc-500">
-						Dokumentasi lengkap integrasi Snap API, Core API, Snap.js popup, Simulator Checkout, dan verifikasi Webhook.
-					</p>
-				</div>
-				<div class="flex items-center gap-2 text-xs text-zinc-600">
-					<span class="rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 font-mono">Base URL: { baseURL }</span>
+					<div class="shrink-0">
+						<div class="rounded-lg border border-white/15 bg-black/30 px-3.5 py-2.5 text-xs">
+							<div class="text-[10px] uppercase tracking-wider text-zinc-400">Active Base URL</div>
+							<div class="mt-0.5 font-mono font-semibold text-zinc-100">{ baseURL }</div>
+						</div>
+					</div>
 				</div>
 			</div>
 
 			<!-- Quick Jump Nav -->
 			@components.Card("p-4") {
-				<div class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-2">Daftar Isi</div>
+				<div class="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">Daftar Isi</div>
 				<div class="flex flex-wrap gap-2 text-xs">
-					<a href="#quickstart" class="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 font-medium text-zinc-700 hover:bg-zinc-100">1. Quick Start</a>
-					<a href="#auth" class="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 font-medium text-zinc-700 hover:bg-zinc-100">2. Autentikasi API</a>
-					<a href="#snap-api" class="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 font-medium text-zinc-700 hover:bg-zinc-100">3. Snap API &amp; snap.js</a>
-					<a href="#core-api" class="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 font-medium text-zinc-700 hover:bg-zinc-100">4. Core API (/v2)</a>
-					<a href="#simulator" class="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 font-medium text-zinc-700 hover:bg-zinc-100">5. Simulator &amp; State Machine</a>
-					<a href="#webhook" class="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 font-medium text-zinc-700 hover:bg-zinc-100">6. Webhook &amp; Signature</a>
-					<a href="#env" class="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 font-medium text-zinc-700 hover:bg-zinc-100">7. Konfigurasi &amp; Migrasi</a>
+					<a href="#quickstart" class="rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2.5 py-1.5 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700">1. Quick Start</a>
+					<a href="#auth" class="rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2.5 py-1.5 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700">2. Autentikasi API</a>
+					<a href="#snap-api" class="rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2.5 py-1.5 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700">3. Snap API &amp; snap.js</a>
+					<a href="#core-api" class="rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2.5 py-1.5 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700">4. Core API (/v2)</a>
+					<a href="#simulator" class="rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2.5 py-1.5 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700">5. Simulator &amp; State Machine</a>
+					<a href="#webhook" class="rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2.5 py-1.5 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700">6. Webhook &amp; Signature</a>
+					<a href="#env" class="rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2.5 py-1.5 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700">7. Konfigurasi &amp; Migrasi</a>
 				</div>
 			}
 
 			<!-- 1. Quick Start -->
 			<section id="quickstart" class="scroll-mt-6 space-y-3">
-				<h3 class="text-lg font-semibold text-zinc-900">1. Quick Start</h3>
+				<h3 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">1. Quick Start</h3>
 				@components.Card("p-6 space-y-4") {
-					<p class="text-sm text-zinc-600 leading-relaxed">
+					<p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
 						<strong>pg-fake</strong> meniru perilaku Midtrans Sandbox secara lokal sehingga aplikasi portofolio Anda dapat melakukan checkout, simulasi pembayaran, dan menerima webhook tanpa akun atau koneksi ke server Midtrans.
 					</p>
-					<ol class="list-decimal list-inside space-y-2 text-sm text-zinc-700">
+					<ol class="list-decimal list-inside space-y-2 text-sm text-zinc-700 dark:text-zinc-300">
 						<li>
-							Buka menu <a href="/admin/merchants" class="font-medium text-zinc-900 underline">Merchants</a> lalu buat merchant baru (atau jalankan <code class="rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-mono">./bin/pg-fake --seed</code> untuk membuat merchant demo).
+							Buka menu <a href="/admin/merchants" class="font-medium text-zinc-900 dark:text-zinc-100 underline">Merchants</a> lalu buat merchant baru (atau jalankan <code class="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs font-mono">./bin/pg-fake --seed</code> untuk membuat merchant demo).
 						</li>
 						<li>
-							Salin <strong>Server Key</strong> (contoh demo: <code class="rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-mono">PGF-server-DEMO00000001</code>) dan atur <strong>Notification URL</strong> ke endpoint webhook aplikasi Anda.
+							Salin <strong>Server Key</strong> (contoh demo: <code class="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs font-mono">PGF-server-DEMO00000001</code>) dan atur <strong>Notification URL</strong> ke endpoint webhook aplikasi Anda.
 						</li>
 						<li>
-							Arahkan base URL Midtrans di aplikasi Anda ke <code class="rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-mono">{ baseURL }</code>.
+							Arahkan base URL Midtrans di aplikasi Anda ke <code class="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs font-mono">{ baseURL }</code>.
 						</li>
 						<li>
-							Buat transaksi lewat <code class="rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-mono">POST /snap/v1/transactions</code> atau <code class="rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-mono">POST /v2/charge</code>, lalu simulasikan bayar pada halaman checkout atau Admin Dashboard.
+							Buat transaksi lewat <code class="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs font-mono">POST /snap/v1/transactions</code> atau <code class="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs font-mono">POST /v2/charge</code>, lalu simulasikan bayar pada halaman checkout atau Admin Dashboard.
 						</li>
 					</ol>
 				}
@@ -61,14 +71,14 @@ templ DocsPage(baseURL string) {
 
 			<!-- 2. Autentikasi API -->
 			<section id="auth" class="scroll-mt-6 space-y-3">
-				<h3 class="text-lg font-semibold text-zinc-900">2. Autentikasi API (Basic Auth)</h3>
+				<h3 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">2. Autentikasi API (Basic Auth)</h3>
 				@components.Card("p-6 space-y-4") {
-					<p class="text-sm text-zinc-600 leading-relaxed">
-						Seluruh endpoint API (<code class="rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-mono">{ "/snap/v1/*" }</code> dan <code class="rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-mono">{ "/v2/*" }</code>) menggunakan <strong>HTTP Basic Auth</strong> persis seperti Midtrans: username diisi <strong>Server Key</strong> merchant dan password dikosongkan.
+					<p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+						Seluruh endpoint API (<code class="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs font-mono">{ "/snap/v1/*" }</code> dan <code class="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs font-mono">{ "/v2/*" }</code>) menggunakan <strong>HTTP Basic Auth</strong> persis seperti Midtrans: username diisi <strong>Server Key</strong> merchant dan password dikosongkan.
 					</p>
 					@docsCodeBlock("HTTP Header", authHeaderExample())
 					<div class="space-y-2">
-						<p class="text-xs font-medium text-zinc-700">Format Error Standar Midtrans:</p>
+						<p class="text-xs font-medium text-zinc-700 dark:text-zinc-300">Format Error Standar Midtrans:</p>
 						@docsCodeBlock("JSON Response (401 / 400 / 404 / 406 / 412)", authErrorExample())
 					</div>
 				}
@@ -290,19 +300,26 @@ templ DocsPage(baseURL string) {
 }
 
 templ docsCodeBlock(label string, code string) {
-	<div x-data="{ copied: false }" class="rounded-lg border border-zinc-200 bg-zinc-950 text-zinc-100 overflow-hidden">
-		<div class="flex items-center justify-between border-b border-zinc-800 bg-zinc-900 px-3 py-1.5 text-[11px] text-zinc-400">
-			<span>{ label }</span>
+	<div x-data="{ copied: false }" class="rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-100 overflow-hidden shadow-xs">
+		<div class="flex items-center justify-between border-b border-zinc-800/90 bg-zinc-900/90 px-3.5 py-2 text-[11px] text-zinc-400">
+			<div class="flex items-center gap-2">
+				<span class="flex items-center gap-1">
+					<span class="h-2 w-2 rounded-full bg-red-500/70"></span>
+					<span class="h-2 w-2 rounded-full bg-amber-500/70"></span>
+					<span class="h-2 w-2 rounded-full bg-emerald-500/70"></span>
+				</span>
+				<span class="font-medium text-zinc-300">{ label }</span>
+			</div>
 			<button
 				type="button"
 				@click="if (navigator.clipboard) { navigator.clipboard.writeText($refs.code.textContent); copied = true; setTimeout(() => copied = false, 1500); }"
-				class="rounded bg-zinc-800 px-2 py-0.5 text-[11px] text-zinc-200 hover:bg-zinc-700 cursor-pointer"
+				class="rounded-md border border-zinc-700 bg-zinc-800 px-2.5 py-0.5 text-[11px] font-medium text-zinc-200 hover:bg-zinc-700 transition-colors cursor-pointer"
 			>
 				<span x-show="!copied">Copy</span>
 				<span x-show="copied" x-cloak class="text-emerald-400">Copied!</span>
 			</button>
 		</div>
-		<pre class="overflow-x-auto p-3 text-xs leading-relaxed font-mono"><code x-ref="code">{ code }</code></pre>
+		<pre class="overflow-x-auto p-4 text-xs leading-relaxed font-mono text-zinc-100"><code x-ref="code">{ code }</code></pre>
 	</div>
 }
 
