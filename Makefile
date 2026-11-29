@@ -18,5 +18,8 @@ test: templ
 run: css templ
 	go run ./cmd/server
 
+seed:
+	go run ./cmd/server --seed
+
 clean:
 	rm -rf bin/ assets/css/app.css

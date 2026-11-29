@@ -19,6 +19,10 @@ Fake payment gateway **kompatibel Midtrans** untuk kebutuhan pengembangan dan de
 # Build single binary
 make build
 
+# (Opsional) Seed data demo (2 merchant, 5 transaksi, webhook logs)
+./bin/pg-fake --seed
+# atau: make seed
+
 # Jalankan
 ./bin/pg-fake
 ```

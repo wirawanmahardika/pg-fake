@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"flag"
 	"log"
 	"net/http"
 	"os"
@@ -71,6 +72,9 @@ func extractMerchantInfo(local any) (payment.MerchantInfo, bool) {
 }
 
 func main() {
+	seedFlag := flag.Bool("seed", false, "seed demo merchants, transactions, and webhook logs then exit")
+	flag.Parse()
+
 	cfg := config.Load()
 
 	db, err := database.OpenSQLite(
@@ -82,6 +86,14 @@ func main() {
 	)
 	if err != nil {
 		log.Fatalf("database init failed: %v", err)
+	}
+
+	if *seedFlag {
+		if err := seedDemoData(context.Background(), db); err != nil {
+			log.Fatalf("seed failed: %v", err)
+		}
+		log.Println("seed completed successfully")
+		return
 	}
 
 	// Initialize repositories & services
