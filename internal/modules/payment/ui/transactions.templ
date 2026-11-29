@@ -1,0 +1,245 @@
+package ui
+
+import (
+	"fmt"
+
+	"github.com/wirawan/pg-fake/internal/platform/ui/components"
+	"github.com/wirawan/pg-fake/internal/platform/ui/layouts"
+)
+
+templ TransactionsPage(rows []TransactionRowView, statusFilter, search string) {
+	@layouts.Dashboard("Transactions", "transactions") {
+		<div class="space-y-6">
+			<div>
+				<h2 class="text-2xl font-semibold tracking-tight text-zinc-900">Transactions</h2>
+				<p class="text-sm text-zinc-500">Pantau transaksi Snap &amp; Core API, buka halaman checkout, atau inspeksi webhook.</p>
+			</div>
+
+			@components.Card("p-4") {
+				<form
+					hx-get="/admin/transactions"
+					hx-target="#tx-table"
+					hx-swap="innerHTML"
+					hx-trigger="submit, change from:select, keyup changed delay:300ms from:input"
+					class="flex flex-col sm:flex-row gap-3"
+				>
+					<input
+						type="search"
+						name="q"
+						value={ search }
+						placeholder="Cari order_id, nama, atau email..."
+						class="flex-1 h-9 rounded-md border border-zinc-200 px-3 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
+					/>
+					<select
+						name="status"
+						class="h-9 rounded-md border border-zinc-200 bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
+					>
+						<option value="" selected?={ statusFilter == "" }>Semua Status</option>
+						<option value="created" selected?={ statusFilter == "created" }>created</option>
+						<option value="pending" selected?={ statusFilter == "pending" }>pending</option>
+						<option value="settlement" selected?={ statusFilter == "settlement" }>settlement</option>
+						<option value="capture" selected?={ statusFilter == "capture" }>capture</option>
+						<option value="deny" selected?={ statusFilter == "deny" }>deny</option>
+						<option value="cancel" selected?={ statusFilter == "cancel" }>cancel</option>
+						<option value="expire" selected?={ statusFilter == "expire" }>expire</option>
+					</select>
+				</form>
+			}
+
+			@components.Card("overflow-hidden") {
+				<div id="tx-table">
+					@TransactionTable(rows)
+				</div>
+			}
+		</div>
+	}
+}
+
+templ TransactionTable(rows []TransactionRowView) {
+	if len(rows) == 0 {
+		<div class="p-10 text-center text-sm text-zinc-500">
+			Belum ada transaksi yang cocok.
+		</div>
+	} else {
+		<div class="overflow-x-auto">
+			<table class="w-full text-left text-sm">
+				<thead class="border-b border-zinc-200 bg-zinc-50/60 text-xs uppercase text-zinc-500">
+					<tr>
+						<th class="px-4 py-3 font-medium">Order ID</th>
+						<th class="px-4 py-3 font-medium">Nominal</th>
+						<th class="px-4 py-3 font-medium">Metode</th>
+						<th class="px-4 py-3 font-medium">Status</th>
+						<th class="px-4 py-3 font-medium">Waktu</th>
+						<th class="px-4 py-3 font-medium text-right">Aksi</th>
+					</tr>
+				</thead>
+				<tbody class="divide-y divide-zinc-200">
+					for _, r := range rows {
+						<tr class="hover:bg-zinc-50/60">
+							<td class="px-4 py-3">
+								<div class="font-mono text-xs font-semibold text-zinc-900">{ r.OrderID }</div>
+								if r.CustomerName != "" {
+									<div class="text-xs text-zinc-500">{ r.CustomerName }</div>
+								}
+							</td>
+							<td class="px-4 py-3 font-medium text-zinc-900">{ formatIDR(r.GrossAmount) }</td>
+							<td class="px-4 py-3 text-xs text-zinc-600">
+								if r.PaymentType != "" {
+									<span class="uppercase">{ r.PaymentChannel }</span>
+									<span class="text-zinc-400">({ r.PaymentType })</span>
+								} else {
+									<span class="text-zinc-400 italic">Belum dipilih</span>
+								}
+							</td>
+							<td class="px-4 py-3">@components.StatusBadge(r.Status)</td>
+							<td class="px-4 py-3 text-xs text-zinc-500">{ r.CreatedAt.Format("02 Jan 15:04") }</td>
+							<td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">
+								if r.SnapToken != "" {
+									<a
+										href={ templ.SafeURL("/pay/" + r.SnapToken) }
+										target="_blank"
+										class="inline-block rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-100"
+									>
+										Buka Snap
+									</a>
+								}
+								<a
+									href={ templ.SafeURL("/admin/transactions/" + r.ID) }
+									class="inline-block rounded-md bg-zinc-900 px-2.5 py-1 text-xs font-medium text-white hover:bg-zinc-800"
+								>
+									Detail
+								</a>
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+}
+
+templ TransactionDetailPage(d TransactionDetailView, webhookLogsSection templ.Component) {
+	@layouts.Dashboard("Detail " + d.OrderID, "transactions") {
+		<div class="space-y-6">
+			<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+				<div>
+					<div class="flex items-center gap-3">
+						<h2 class="text-xl font-semibold font-mono text-zinc-900">{ d.OrderID }</h2>
+						@components.StatusBadge(d.Status)
+					</div>
+					<p class="text-xs text-zinc-500 mt-1">Merchant: { d.MerchantName } &bull; ID: <span class="font-mono">{ d.ID }</span></p>
+				</div>
+				<div class="flex gap-2">
+					if d.SnapToken != "" {
+						<a
+							href={ templ.SafeURL("/pay/" + d.SnapToken) }
+							target="_blank"
+							class="rounded-md border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100"
+						>
+							Buka Checkout UI
+						</a>
+					}
+					<a
+						href="/admin/transactions"
+						class="rounded-md border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100"
+					>
+						&larr; Kembali
+					</a>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+				@components.Card("p-5 space-y-3") {
+					<h3 class="text-sm font-semibold text-zinc-900">Informasi Transaksi</h3>
+					<dl class="space-y-2 text-xs">
+						<div class="flex justify-between py-1 border-b border-zinc-100">
+							<dt class="text-zinc-500">Nominal</dt>
+							<dd class="font-semibold text-zinc-900">{ formatIDR(d.GrossAmount) }</dd>
+						</div>
+						<div class="flex justify-between py-1 border-b border-zinc-100">
+							<dt class="text-zinc-500">Status Code / Fraud</dt>
+							<dd class="font-mono text-zinc-900">{ d.StatusCode } / { d.FraudStatus }</dd>
+						</div>
+						<div class="flex justify-between py-1 border-b border-zinc-100">
+							<dt class="text-zinc-500">Metode Bayar</dt>
+							<dd class="text-zinc-900">{ d.PaymentChannel } ({ d.PaymentType })</dd>
+						</div>
+						if d.VANumber != "" {
+							<div class="flex justify-between py-1 border-b border-zinc-100">
+								<dt class="text-zinc-500">Nomor VA</dt>
+								<dd class="font-mono font-semibold text-zinc-900">{ d.VANumber }</dd>
+							</div>
+						}
+						<div class="flex justify-between py-1 border-b border-zinc-100">
+							<dt class="text-zinc-500">Pelanggan</dt>
+							<dd class="text-zinc-900">{ d.CustomerName } ({ d.CustomerEmail })</dd>
+						</div>
+						<div class="flex justify-between py-1 border-b border-zinc-100">
+							<dt class="text-zinc-500">Batas Waktu</dt>
+							<dd class="text-zinc-900">{ d.ExpiryFormatted }</dd>
+						</div>
+						if d.PaidFormatted != "" {
+							<div class="flex justify-between py-1">
+								<dt class="text-zinc-500">Waktu Bayar</dt>
+								<dd class="text-zinc-900">{ d.PaidFormatted }</dd>
+							</div>
+						}
+					</dl>
+				}
+
+				@components.Card("p-5 space-y-4") {
+					<h3 class="text-sm font-semibold text-zinc-900">Simulator Aksi</h3>
+					if d.Status == "created" || d.Status == "pending" {
+						<p class="text-xs text-zinc-500">Ubah status transaksi secara manual dan picu pengiriman webhook ke merchant.</p>
+						<div class="flex flex-wrap gap-2">
+							if d.Status == "pending" {
+								<form method="POST" action={ templ.SafeURL("/admin/transactions/" + d.ID + "/simulate") }>
+									<input type="hidden" name="action" value="settlement"/>
+									<button type="submit" class="rounded-md bg-emerald-600 px-3 py-2 text-xs font-medium text-white hover:bg-emerald-700 cursor-pointer">
+										Set Settlement
+									</button>
+								</form>
+								<form method="POST" action={ templ.SafeURL("/admin/transactions/" + d.ID + "/simulate") }>
+									<input type="hidden" name="action" value="deny"/>
+									<button type="submit" class="rounded-md border border-red-200 bg-white px-3 py-2 text-xs font-medium text-red-700 hover:bg-red-50 cursor-pointer">
+										Set Deny
+									</button>
+								</form>
+							}
+							<form method="POST" action={ templ.SafeURL("/admin/transactions/" + d.ID + "/simulate") }>
+								<input type="hidden" name="action" value="cancel"/>
+								<button type="submit" class="rounded-md border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 cursor-pointer">
+									Set Cancel
+								</button>
+							</form>
+							<form method="POST" action={ templ.SafeURL("/admin/transactions/" + d.ID + "/simulate") }>
+								<input type="hidden" name="action" value="expire"/>
+								<button type="submit" class="rounded-md border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 cursor-pointer">
+									Set Expire
+								</button>
+							</form>
+						</div>
+					} else {
+						<p class="text-xs text-zinc-500">Transaksi sudah berstatus final (<strong>{ d.Status }</strong>) dan tidak dapat diubah lagi.</p>
+					}
+
+					if len(d.Items) > 0 {
+						<div class="border-t border-zinc-200 pt-3 space-y-2">
+							<div class="text-xs font-semibold text-zinc-700">Item Details</div>
+							for _, it := range d.Items {
+								<div class="flex justify-between text-xs text-zinc-600">
+									<span>{ it.Name } &times; { fmt.Sprintf("%d", it.Quantity) }</span>
+									<span>{ formatIDR(it.Price * int64(it.Quantity)) }</span>
+								</div>
+							}
+						</div>
+					}
+				}
+			</div>
+
+			if webhookLogsSection != nil {
+				@webhookLogsSection
+			}
+		</div>
+	}
+}

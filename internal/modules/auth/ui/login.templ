@@ -1,0 +1,58 @@
+package ui
+
+import (
+	"github.com/wirawan/pg-fake/internal/platform/ui/components"
+	"github.com/wirawan/pg-fake/internal/platform/ui/layouts"
+)
+
+templ LoginPage(errMsg string) {
+	@layouts.Base("Login Admin") {
+		<div class="min-h-screen flex items-center justify-center p-4 bg-zinc-50">
+			<div class="w-full max-w-sm">
+				@components.Card("p-6 space-y-6") {
+					<div class="space-y-1.5 text-center">
+						<div class="mx-auto flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-900 text-sm font-bold text-white">
+							PG
+						</div>
+						<h1 class="text-xl font-semibold tracking-tight text-zinc-900">pg-fake Admin</h1>
+						<p class="text-sm text-zinc-500">Masuk untuk mengelola merchant & simulasi transaksi</p>
+					</div>
+
+					@components.AlertError(errMsg)
+
+					<form method="POST" action="/admin/login" class="space-y-4">
+						<div class="space-y-1.5">
+							<label for="username" class="block text-sm font-medium text-zinc-900">Username</label>
+							<input
+								id="username"
+								name="username"
+								type="text"
+								required
+								autofocus
+								placeholder="admin"
+								class="flex h-9 w-full rounded-md border border-zinc-200 bg-white px-3 py-1 text-sm shadow-xs transition-colors placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
+							/>
+						</div>
+						<div class="space-y-1.5">
+							<label for="password" class="block text-sm font-medium text-zinc-900">Password</label>
+							<input
+								id="password"
+								name="password"
+								type="password"
+								required
+								placeholder="••••••••"
+								class="flex h-9 w-full rounded-md border border-zinc-200 bg-white px-3 py-1 text-sm shadow-xs transition-colors placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
+							/>
+						</div>
+						<button
+							type="submit"
+							class="w-full inline-flex items-center justify-center rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-zinc-800 transition-colors cursor-pointer"
+						>
+							Masuk
+						</button>
+					</form>
+				}
+			</div>
+		</div>
+	}
+}

@@ -1,0 +1,67 @@
+package layouts
+
+import (
+	"fmt"
+
+	"github.com/wirawan/pg-fake/internal/platform/ui/components"
+)
+
+type OverviewStats struct {
+	Merchants  int64
+	TotalTx    int64
+	Pending    int64
+	Settlement int64
+	Failed     int64
+	BaseURL    string
+}
+
+templ OverviewPage(s OverviewStats) {
+	@Dashboard("Overview", "dashboard") {
+		<div class="space-y-6">
+			<div>
+				<h2 class="text-2xl font-semibold tracking-tight text-zinc-900">Overview</h2>
+				<p class="text-sm text-zinc-500">Ringkasan aktivitas fake payment gateway dan panduan cepat integrasi Midtrans.</p>
+			</div>
+
+			<div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+				@statCard("Merchants", s.Merchants, "text-zinc-900")
+				@statCard("Total Transaksi", s.TotalTx, "text-zinc-900")
+				@statCard("Pending / Created", s.Pending, "text-amber-600")
+				@statCard("Settlement", s.Settlement, "text-emerald-600")
+				@statCard("Deny / Cancel / Expire", s.Failed, "text-red-600")
+			</div>
+
+			@components.Card("p-6 space-y-4") {
+				<div>
+					<h3 class="text-base font-semibold text-zinc-900">Integrasi Cepat (Midtrans-Compatible)</h3>
+					<p class="text-xs text-zinc-500 mt-0.5">Gunakan endpoint berikut di aplikasi portofolio Anda dengan Basic Auth Server Key.</p>
+				</div>
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+					<div class="rounded-lg border border-zinc-200 bg-zinc-50 p-3.5 space-y-1">
+						<div class="font-semibold text-zinc-700">Snap API Endpoint</div>
+						<code class="block font-mono text-zinc-900">POST { s.BaseURL }/snap/v1/transactions</code>
+					</div>
+					<div class="rounded-lg border border-zinc-200 bg-zinc-50 p-3.5 space-y-1">
+						<div class="font-semibold text-zinc-700">Core API Endpoint</div>
+						<code class="block font-mono text-zinc-900">POST { s.BaseURL }/v2/charge</code>
+					</div>
+					<div class="rounded-lg border border-zinc-200 bg-zinc-50 p-3.5 space-y-1">
+						<div class="font-semibold text-zinc-700">Status / Cancel / Expire</div>
+						<code class="block font-mono text-zinc-900">GET { s.BaseURL }/v2/&#123;order_id&#125;/status</code>
+					</div>
+					<div class="rounded-lg border border-zinc-200 bg-zinc-50 p-3.5 space-y-1">
+						<div class="font-semibold text-zinc-700">Snap.js Popup (Opsional)</div>
+						<code class="block font-mono text-zinc-900">&lt;script src="{ s.BaseURL }/snap/snap.js"&gt;&lt;/script&gt;</code>
+					</div>
+				</div>
+			}
+		</div>
+	}
+}
+
+templ statCard(label string, value int64, valueClass string) {
+	@components.Card("p-4 space-y-1") {
+		<div class="text-xs font-medium text-zinc-500">{ label }</div>
+		<div class={ "text-2xl font-bold tracking-tight " + valueClass }>{ fmt.Sprintf("%d", value) }</div>
+	}
+}

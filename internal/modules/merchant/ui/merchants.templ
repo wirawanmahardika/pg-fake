@@ -1,0 +1,219 @@
+package ui
+
+import (
+	"fmt"
+
+	"github.com/wirawan/pg-fake/internal/platform/ui/components"
+	"github.com/wirawan/pg-fake/internal/platform/ui/layouts"
+)
+
+templ MerchantsPage(merchants []MerchantItem, errMsg string, successMsg string) {
+	@layouts.Dashboard("Merchants", "merchants") {
+		<div class="space-y-6" x-data="{ openCreate: false, editMerchant: null }">
+			<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+				<div>
+					<h2 class="text-2xl font-semibold tracking-tight text-zinc-900">Merchants</h2>
+					<p class="text-sm text-zinc-500">Kelola project portofolio, Server Key, dan Webhook Notification URL.</p>
+				</div>
+				<button
+					type="button"
+					@click="openCreate = true"
+					class="inline-flex items-center justify-center rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-zinc-800 transition-colors cursor-pointer"
+				>
+					+ Tambah Merchant
+				</button>
+			</div>
+
+			@components.AlertError(errMsg)
+			@components.AlertSuccess(successMsg)
+
+			@components.Card("overflow-hidden") {
+				<div id="merchant-table">
+					@MerchantTable(merchants)
+				</div>
+			}
+
+			<!-- Create Merchant Modal -->
+			<div
+				x-show="openCreate"
+				x-cloak
+				class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+				@keydown.escape.window="openCreate = false"
+			>
+				<div @click.outside="openCreate = false" class="w-full max-w-lg rounded-xl border border-zinc-200 bg-white p-6 shadow-lg space-y-4">
+					<div class="flex items-center justify-between">
+						<h3 class="text-lg font-semibold text-zinc-900">Tambah Merchant Baru</h3>
+						<button type="button" @click="openCreate = false" class="text-zinc-400 hover:text-zinc-700 cursor-pointer">&times;</button>
+					</div>
+					<form method="POST" action="/admin/merchants" class="space-y-4">
+						<div class="space-y-1.5">
+							<label class="block text-sm font-medium text-zinc-900">Nama Project / Merchant</label>
+							<input name="name" type="text" required placeholder="Misal: Toko Baju Portfolio" class="flex h-9 w-full rounded-md border border-zinc-200 px-3 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"/>
+						</div>
+						<div class="space-y-1.5">
+							<label class="block text-sm font-medium text-zinc-900">Notification URL (Webhook)</label>
+							<input name="notification_url" type="url" placeholder="http://localhost:3000/api/webhooks/midtrans" class="flex h-9 w-full rounded-md border border-zinc-200 px-3 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"/>
+						</div>
+						<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+							<div class="space-y-1.5">
+								<label class="block text-sm font-medium text-zinc-900">Finish Redirect URL</label>
+								<input name="finish_url" type="url" placeholder="http://localhost:3000/orders/finish" class="flex h-9 w-full rounded-md border border-zinc-200 px-3 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"/>
+							</div>
+							<div class="space-y-1.5">
+								<label class="block text-sm font-medium text-zinc-900">Default Expiry (Menit)</label>
+								<input name="default_expiry_mins" type="number" min="1" value="1440" class="flex h-9 w-full rounded-md border border-zinc-200 px-3 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"/>
+							</div>
+						</div>
+						<div class="flex justify-end gap-2 pt-2">
+							<button type="button" @click="openCreate = false" class="rounded-md border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100 cursor-pointer">Batal</button>
+							<button type="submit" class="rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 cursor-pointer">Simpan Merchant</button>
+						</div>
+					</form>
+				</div>
+			</div>
+
+			<!-- Edit Merchant Modal -->
+			<div
+				x-show="editMerchant !== null"
+				x-cloak
+				class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+				@keydown.escape.window="editMerchant = null"
+			>
+				<div @click.outside="editMerchant = null" class="w-full max-w-lg rounded-xl border border-zinc-200 bg-white p-6 shadow-lg space-y-4">
+					<div class="flex items-center justify-between">
+						<h3 class="text-lg font-semibold text-zinc-900">Edit Merchant</h3>
+						<button type="button" @click="editMerchant = null" class="text-zinc-400 hover:text-zinc-700 cursor-pointer">&times;</button>
+					</div>
+					<form method="POST" :action="'/admin/merchants/' + (editMerchant ? editMerchant.id : '') + '/update'" class="space-y-4">
+						<div class="space-y-1.5">
+							<label class="block text-sm font-medium text-zinc-900">Nama Project / Merchant</label>
+							<input name="name" type="text" required :value="editMerchant ? editMerchant.name : ''" class="flex h-9 w-full rounded-md border border-zinc-200 px-3 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"/>
+						</div>
+						<div class="space-y-1.5">
+							<label class="block text-sm font-medium text-zinc-900">Notification URL (Webhook)</label>
+							<input name="notification_url" type="url" :value="editMerchant ? editMerchant.notification_url : ''" class="flex h-9 w-full rounded-md border border-zinc-200 px-3 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"/>
+						</div>
+						<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+							<div class="space-y-1.5">
+								<label class="block text-sm font-medium text-zinc-900">Finish Redirect URL</label>
+								<input name="finish_url" type="url" :value="editMerchant ? editMerchant.finish_url : ''" class="flex h-9 w-full rounded-md border border-zinc-200 px-3 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"/>
+							</div>
+							<div class="space-y-1.5">
+								<label class="block text-sm font-medium text-zinc-900">Default Expiry (Menit)</label>
+								<input name="default_expiry_mins" type="number" min="1" :value="editMerchant ? editMerchant.default_expiry_mins : 1440" class="flex h-9 w-full rounded-md border border-zinc-200 px-3 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"/>
+							</div>
+						</div>
+						<div class="flex justify-end gap-2 pt-2">
+							<button type="button" @click="editMerchant = null" class="rounded-md border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100 cursor-pointer">Batal</button>
+							<button type="submit" class="rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 cursor-pointer">Update</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	}
+}
+
+templ MerchantTable(merchants []MerchantItem) {
+	if len(merchants) == 0 {
+		<div class="p-10 text-center text-sm text-zinc-500">
+			Belum ada merchant terdaftar. Klik <strong>+ Tambah Merchant</strong> untuk mulai.
+		</div>
+	} else {
+		<div class="overflow-x-auto">
+			<table class="w-full text-left text-sm">
+				<thead class="border-b border-zinc-200 bg-zinc-50/60 text-xs uppercase text-zinc-500">
+					<tr>
+						<th class="px-4 py-3 font-medium">Merchant</th>
+						<th class="px-4 py-3 font-medium">API Keys</th>
+						<th class="px-4 py-3 font-medium">Webhook URL</th>
+						<th class="px-4 py-3 font-medium">Status</th>
+						<th class="px-4 py-3 font-medium text-right">Aksi</th>
+					</tr>
+				</thead>
+				<tbody class="divide-y divide-zinc-200">
+					for _, m := range merchants {
+						<tr class="hover:bg-zinc-50/60">
+							<td class="px-4 py-3 align-top">
+								<div class="font-medium text-zinc-900">{ m.Name }</div>
+								<div class="text-xs text-zinc-500 font-mono">{ m.MerchantCode }</div>
+							</td>
+							<td class="px-4 py-3 align-top space-y-1.5">
+								<div class="flex items-center gap-2" x-data={ fmt.Sprintf("{ copied: false, val: %q }", m.ServerKey) }>
+									<span class="text-[11px] font-medium text-zinc-500 w-12">Server:</span>
+									<code class="rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-mono text-zinc-800">{ m.ServerKey }</code>
+									<button
+										type="button"
+										@click="navigator.clipboard.writeText(val); copied = true; setTimeout(() => copied = false, 1500)"
+										class="rounded border border-zinc-200 px-1.5 py-0.5 text-[11px] text-zinc-600 hover:bg-zinc-100 cursor-pointer"
+									>
+										<span x-show="!copied">Copy</span>
+										<span x-show="copied" x-cloak class="text-emerald-600 font-medium">Copied</span>
+									</button>
+								</div>
+								<div class="flex items-center gap-2" x-data={ fmt.Sprintf("{ copied: false, val: %q }", m.ClientKey) }>
+									<span class="text-[11px] font-medium text-zinc-500 w-12">Client:</span>
+									<code class="rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-mono text-zinc-800">{ m.ClientKey }</code>
+									<button
+										type="button"
+										@click="navigator.clipboard.writeText(val); copied = true; setTimeout(() => copied = false, 1500)"
+										class="rounded border border-zinc-200 px-1.5 py-0.5 text-[11px] text-zinc-600 hover:bg-zinc-100 cursor-pointer"
+									>
+										<span x-show="!copied">Copy</span>
+										<span x-show="copied" x-cloak class="text-emerald-600 font-medium">Copied</span>
+									</button>
+								</div>
+							</td>
+							<td class="px-4 py-3 align-top">
+								if m.NotificationURL != "" {
+									<div class="max-w-xs truncate font-mono text-xs text-zinc-700" title={ m.NotificationURL }>{ m.NotificationURL }</div>
+								} else {
+									<span class="text-xs text-zinc-400 italic">Belum diatur</span>
+								}
+							</td>
+							<td class="px-4 py-3 align-top">
+								if m.IsActive {
+									@components.Badge("Aktif", "success")
+								} else {
+									@components.Badge("Nonaktif", "secondary")
+								}
+							</td>
+							<td class="px-4 py-3 align-top text-right space-x-1 whitespace-nowrap">
+								<button
+									type="button"
+									@click={ fmt.Sprintf("editMerchant = { id: %q, name: %q, notification_url: %q, finish_url: %q, default_expiry_mins: %d }", m.ID, m.Name, m.NotificationURL, m.FinishURL, m.DefaultExpiryMins) }
+									class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-100 cursor-pointer"
+								>
+									Edit
+								</button>
+								<button
+									type="button"
+									hx-post={ "/admin/merchants/" + m.ID + "/toggle" }
+									hx-target="#merchant-table"
+									hx-swap="innerHTML"
+									class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-100 cursor-pointer"
+								>
+									if m.IsActive {
+										Nonaktifkan
+									} else {
+										Aktifkan
+									}
+								</button>
+								<button
+									type="button"
+									hx-post={ "/admin/merchants/" + m.ID + "/regenerate-keys" }
+									hx-target="#merchant-table"
+									hx-swap="innerHTML"
+									hx-confirm="Regenerate Server & Client Key? Key lama akan langsung tidak berlaku."
+									class="rounded-md border border-red-200 bg-white px-2.5 py-1 text-xs font-medium text-red-600 hover:bg-red-50 cursor-pointer"
+								>
+									Reset Key
+								</button>
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+}

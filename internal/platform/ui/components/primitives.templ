@@ -1,0 +1,68 @@
+package components
+
+// Badge renders a shadcn-style status badge.
+templ Badge(text string, variant string) {
+	switch variant {
+		case "success":
+			<span class="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+				{ text }
+			</span>
+		case "warning":
+			<span class="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700">
+				{ text }
+			</span>
+		case "destructive":
+			<span class="inline-flex items-center rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 text-xs font-medium text-red-700">
+				{ text }
+			</span>
+		case "secondary":
+			<span class="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700">
+				{ text }
+			</span>
+		default:
+			<span class="inline-flex items-center rounded-full border border-zinc-200 bg-white px-2.5 py-0.5 text-xs font-medium text-zinc-900">
+				{ text }
+			</span>
+	}
+}
+
+// StatusBadge maps Midtrans transaction status to a semantic badge.
+templ StatusBadge(status string) {
+	switch status {
+		case "settlement", "capture":
+			@Badge(status, "success")
+		case "pending", "created":
+			@Badge(status, "warning")
+		case "deny", "expire":
+			@Badge(status, "destructive")
+		case "cancel":
+			@Badge(status, "secondary")
+		default:
+			@Badge(status, "default")
+	}
+}
+
+// Card renders a shadcn-style card container.
+templ Card(class string) {
+	<div class={ "rounded-xl border border-zinc-200 bg-white text-zinc-950 shadow-xs " + class }>
+		{ children... }
+	</div>
+}
+
+// AlertError renders an inline error banner.
+templ AlertError(message string) {
+	if message != "" {
+		<div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+			{ message }
+		</div>
+	}
+}
+
+// AlertSuccess renders an inline success banner.
+templ AlertSuccess(message string) {
+	if message != "" {
+		<div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+			{ message }
+		</div>
+	}
+}

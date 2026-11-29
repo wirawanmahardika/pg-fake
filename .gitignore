@@ -1,0 +1,18 @@
+# Binaries & build outputs
+bin/
+pg-fake
+*.exe
+*_templ.go
+
+# Database files
+*.db
+*.db-wal
+*.db-shm
+
+# Dependencies & environment
+node_modules/
+.env
+tmp/
+
+# Generated Templ files
+**/*_templ.go
