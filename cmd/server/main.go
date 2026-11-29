@@ -154,6 +154,9 @@ func main() {
 	app.Get("/", func(c *fiber.Ctx) error {
 		return c.Redirect("/admin")
 	})
+	app.Get("/docs", func(c *fiber.Ctx) error {
+		return c.Redirect("/admin/docs")
+	})
 
 	// Public auth & Snap checkout routes
 	authHandler.RegisterRoutes(app)
@@ -175,6 +178,9 @@ func main() {
 			Failed:     txStats.Failed,
 			BaseURL:    cfg.BaseURL,
 		}))
+	})
+	adminGroup.Get("/docs", func(c *fiber.Ctx) error {
+		return platformui.Render(c, fiber.StatusOK, layouts.DocsPage(cfg.BaseURL))
 	})
 	merchantHandler.RegisterAdminRoutes(adminGroup)
 	paymentWebHandler.RegisterAdminRoutes(adminGroup)

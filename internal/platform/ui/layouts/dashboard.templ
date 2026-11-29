@@ -31,6 +31,12 @@ templ Dashboard(title string, activeNav string) {
 					>
 						Transactions
 					</a>
+					<a
+						href="/admin/docs"
+						class={ navClass(activeNav == "docs") }
+					>
+						Documentation
+					</a>
 				</nav>
 				<div class="border-t border-zinc-200 p-4">
 					<form method="POST" action="/admin/logout">
@@ -67,6 +73,7 @@ templ Dashboard(title string, activeNav string) {
 					<a href="/admin" class={ navClass(activeNav == "dashboard") }>Overview</a>
 					<a href="/admin/merchants" class={ navClass(activeNav == "merchants") }>Merchants</a>
 					<a href="/admin/transactions" class={ navClass(activeNav == "transactions") }>Transactions</a>
+					<a href="/admin/docs" class={ navClass(activeNav == "docs") }>Documentation</a>
 				</div>
 
 				<main class="flex-1 p-4 md:p-8 max-w-6xl w-full mx-auto">
