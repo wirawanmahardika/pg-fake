@@ -6,189 +6,201 @@ templ DocsPage(baseURL string) {
 	@Dashboard("Documentation", "docs") {
 		<div class="space-y-8" x-data="{ tab: 'curl' }">
 			<!-- Header Hero -->
-			<div class="rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-800 p-6 md:p-8 text-white shadow-sm">
-				<div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+			<div class="hero rounded-box border border-base-300 bg-neutral text-neutral-content shadow-sm">
+				<div class="hero-content w-full flex-col items-start justify-between gap-4 p-6 md:flex-row md:items-center md:p-8">
 					<div class="space-y-2">
 						<div class="flex flex-wrap items-center gap-2">
-							<span class="inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+							<span class="badge badge-success badge-soft badge-sm font-medium">
 								Midtrans-Compatible
 							</span>
-							<span class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-zinc-200">
+							<span class="badge badge-ghost badge-sm font-medium">
 								Snap API + Core API v2
 							</span>
 						</div>
 						<h2 class="text-2xl md:text-3xl font-bold tracking-tight">Panduan Penggunaan pg-fake</h2>
-						<p class="max-w-2xl text-sm text-zinc-300">
+						<p class="max-w-2xl text-sm text-neutral-content/80">
 							Dokumentasi lengkap integrasi Snap API, Core API, Snap.js popup, Simulator Checkout, dan verifikasi Webhook untuk aplikasi portofolio Anda.
 						</p>
 					</div>
 					<div class="shrink-0">
-						<div class="rounded-lg border border-white/15 bg-black/30 px-3.5 py-2.5 text-xs">
-							<div class="text-[10px] uppercase tracking-wider text-zinc-400">Active Base URL</div>
-							<div class="mt-0.5 font-mono font-semibold text-zinc-100">{ baseURL }</div>
+						<div class="rounded-box border border-neutral-content/15 bg-base-100/10 px-3.5 py-2.5 text-xs">
+							<div class="text-[10px] uppercase tracking-wider text-neutral-content/70">Active Base URL</div>
+							<div class="mt-0.5 font-mono font-semibold">{ baseURL }</div>
 						</div>
 					</div>
 				</div>
 			</div>
 
 			<!-- Quick Jump Nav -->
-			@components.Card("p-4") {
-				<div class="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">Daftar Isi</div>
-				<div class="flex flex-wrap gap-2 text-xs">
-					<a href="#quickstart" class="rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2.5 py-1.5 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700">1. Quick Start</a>
-					<a href="#auth" class="rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2.5 py-1.5 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700">2. Autentikasi API</a>
-					<a href="#snap-api" class="rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2.5 py-1.5 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700">3. Snap API &amp; snap.js</a>
-					<a href="#core-api" class="rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2.5 py-1.5 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700">4. Core API (/v2)</a>
-					<a href="#simulator" class="rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2.5 py-1.5 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700">5. Simulator &amp; State Machine</a>
-					<a href="#webhook" class="rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2.5 py-1.5 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700">6. Webhook &amp; Signature</a>
-					<a href="#env" class="rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2.5 py-1.5 font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700">7. Konfigurasi &amp; Migrasi</a>
+			@components.Card("") {
+				<div class="card-body p-4 gap-2">
+					<div class="text-xs font-semibold uppercase tracking-wider text-base-content/60">Daftar Isi</div>
+					<div class="flex flex-wrap gap-2">
+						<a href="#quickstart" class="btn btn-outline btn-xs">1. Quick Start</a>
+						<a href="#auth" class="btn btn-outline btn-xs">2. Autentikasi API</a>
+						<a href="#snap-api" class="btn btn-outline btn-xs">3. Snap API &amp; snap.js</a>
+						<a href="#core-api" class="btn btn-outline btn-xs">4. Core API (/v2)</a>
+						<a href="#simulator" class="btn btn-outline btn-xs">5. Simulator &amp; State Machine</a>
+						<a href="#webhook" class="btn btn-outline btn-xs">6. Webhook &amp; Signature</a>
+						<a href="#env" class="btn btn-outline btn-xs">7. Konfigurasi &amp; Migrasi</a>
+					</div>
 				</div>
 			}
 
 			<!-- 1. Quick Start -->
 			<section id="quickstart" class="scroll-mt-6 space-y-3">
-				<h3 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">1. Quick Start</h3>
-				@components.Card("p-6 space-y-4") {
-					<p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-						<strong>pg-fake</strong> meniru perilaku Midtrans Sandbox secara lokal sehingga aplikasi portofolio Anda dapat melakukan checkout, simulasi pembayaran, dan menerima webhook tanpa akun atau koneksi ke server Midtrans.
-					</p>
-					<ol class="list-decimal list-inside space-y-2 text-sm text-zinc-700 dark:text-zinc-300">
-						<li>
-							Buka menu <a href="/admin/merchants" class="font-medium text-zinc-900 dark:text-zinc-100 underline">Merchants</a> lalu buat merchant baru (atau jalankan <code class="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs font-mono">./bin/pg-fake --seed</code> untuk membuat merchant demo).
-						</li>
-						<li>
-							Salin <strong>Server Key</strong> (contoh demo: <code class="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs font-mono">PGF-server-DEMO00000001</code>) dan atur <strong>Notification URL</strong> ke endpoint webhook aplikasi Anda.
-						</li>
-						<li>
-							Arahkan base URL Midtrans di aplikasi Anda ke <code class="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs font-mono">{ baseURL }</code>.
-						</li>
-						<li>
-							Buat transaksi lewat <code class="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs font-mono">POST /snap/v1/transactions</code> atau <code class="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs font-mono">POST /v2/charge</code>, lalu simulasikan bayar pada halaman checkout atau Admin Dashboard.
-						</li>
-					</ol>
+				<h3 class="text-lg font-semibold">1. Quick Start</h3>
+				@components.Card("") {
+					<div class="card-body gap-4">
+						<p class="text-sm text-base-content/80 leading-relaxed">
+							<strong>pg-fake</strong> meniru perilaku Midtrans Sandbox secara lokal sehingga aplikasi portofolio Anda dapat melakukan checkout, simulasi pembayaran, dan menerima webhook tanpa akun atau koneksi ke server Midtrans.
+						</p>
+						<ol class="list-decimal list-inside space-y-2 text-sm text-base-content/85">
+							<li>
+								Buka menu <a href="/admin/merchants" class="link link-primary font-medium">Merchants</a> lalu buat merchant baru (atau jalankan <code class="rounded bg-base-200 px-1.5 py-0.5 text-xs font-mono">./bin/pg-fake --seed</code> untuk membuat merchant demo).
+							</li>
+							<li>
+								Salin <strong>Server Key</strong> (contoh demo: <code class="rounded bg-base-200 px-1.5 py-0.5 text-xs font-mono">PGF-server-DEMO00000001</code>) dan atur <strong>Notification URL</strong> ke endpoint webhook aplikasi Anda.
+							</li>
+							<li>
+								Arahkan base URL Midtrans di aplikasi Anda ke <code class="rounded bg-base-200 px-1.5 py-0.5 text-xs font-mono">{ baseURL }</code>.
+							</li>
+							<li>
+								Buat transaksi lewat <code class="rounded bg-base-200 px-1.5 py-0.5 text-xs font-mono">POST /snap/v1/transactions</code> atau <code class="rounded bg-base-200 px-1.5 py-0.5 text-xs font-mono">POST /v2/charge</code>, lalu simulasikan bayar pada halaman checkout atau Admin Dashboard.
+							</li>
+						</ol>
+					</div>
 				}
 			</section>
 
 			<!-- 2. Autentikasi API -->
 			<section id="auth" class="scroll-mt-6 space-y-3">
-				<h3 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">2. Autentikasi API (Basic Auth)</h3>
-				@components.Card("p-6 space-y-4") {
-					<p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-						Seluruh endpoint API (<code class="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs font-mono">{ "/snap/v1/*" }</code> dan <code class="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs font-mono">{ "/v2/*" }</code>) menggunakan <strong>HTTP Basic Auth</strong> persis seperti Midtrans: username diisi <strong>Server Key</strong> merchant dan password dikosongkan.
-					</p>
-					@docsCodeBlock("HTTP Header", authHeaderExample())
-					<div class="space-y-2">
-						<p class="text-xs font-medium text-zinc-700 dark:text-zinc-300">Format Error Standar Midtrans:</p>
-						@docsCodeBlock("JSON Response (401 / 400 / 404 / 406 / 412)", authErrorExample())
+				<h3 class="text-lg font-semibold">2. Autentikasi API (Basic Auth)</h3>
+				@components.Card("") {
+					<div class="card-body gap-4">
+						<p class="text-sm text-base-content/80 leading-relaxed">
+							Seluruh endpoint API (<code class="rounded bg-base-200 px-1.5 py-0.5 text-xs font-mono">{ "/snap/v1/*" }</code> dan <code class="rounded bg-base-200 px-1.5 py-0.5 text-xs font-mono">{ "/v2/*" }</code>) menggunakan <strong>HTTP Basic Auth</strong> persis seperti Midtrans: username diisi <strong>Server Key</strong> merchant dan password dikosongkan.
+						</p>
+						@docsCodeBlock("HTTP Header", authHeaderExample())
+						<div class="space-y-2">
+							<p class="text-xs font-medium text-base-content/80">Format Error Standar Midtrans:</p>
+							@docsCodeBlock("JSON Response (401 / 400 / 404 / 406 / 412)", authErrorExample())
+						</div>
 					</div>
 				}
 			</section>
 
 			<!-- 3. Snap API & snap.js -->
 			<section id="snap-api" class="scroll-mt-6 space-y-3">
-				<h3 class="text-lg font-semibold text-zinc-900">3. Snap API &amp; Popup snap.js</h3>
-				@components.Card("p-6 space-y-5") {
-					<div class="flex flex-wrap items-center gap-2">
-						@components.Badge("POST", "success")
-						<code class="text-sm font-mono font-semibold text-zinc-900">/snap/v1/transactions</code>
-					</div>
-					<p class="text-sm text-zinc-600">
-						Membuat transaksi Snap dan mengembalikan <code class="rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-mono">token</code> serta <code class="rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-mono">redirect_url</code>.
-					</p>
-
-					<!-- Language Tabs -->
-					<div class="border-b border-zinc-200 flex gap-2 text-xs font-medium">
-						<button type="button" @click="tab = 'curl'" :class="tab === 'curl' ? 'border-b-2 border-zinc-900 text-zinc-900 pb-2 px-2' : 'text-zinc-500 hover:text-zinc-900 pb-2 px-2 cursor-pointer'">cURL</button>
-						<button type="button" @click="tab = 'node'" :class="tab === 'node' ? 'border-b-2 border-zinc-900 text-zinc-900 pb-2 px-2' : 'text-zinc-500 hover:text-zinc-900 pb-2 px-2 cursor-pointer'">Node.js (fetch)</button>
-						<button type="button" @click="tab = 'go'" :class="tab === 'go' ? 'border-b-2 border-zinc-900 text-zinc-900 pb-2 px-2' : 'text-zinc-500 hover:text-zinc-900 pb-2 px-2 cursor-pointer'">Go (net/http)</button>
-					</div>
-
-					<div x-show="tab === 'curl'">
-						@docsCodeBlock("cURL", snapCurlExample(baseURL))
-					</div>
-					<div x-show="tab === 'node'" x-cloak>
-						@docsCodeBlock("JavaScript / Node.js", snapNodeExample(baseURL))
-					</div>
-					<div x-show="tab === 'go'" x-cloak>
-						@docsCodeBlock("Go", snapGoExample(baseURL))
-					</div>
-
-					<div class="space-y-2">
-						<p class="text-xs font-medium text-zinc-700">Response (201 Created):</p>
-						@docsCodeBlock("JSON", snapResponseExample(baseURL))
-					</div>
-
-					<div class="border-t border-zinc-200 pt-4 space-y-3">
-						<h4 class="text-sm font-semibold text-zinc-900">Cara Menampilkan Halaman Bayar di Frontend</h4>
-						<div class="grid gap-4 md:grid-cols-2">
-							<div class="rounded-lg border border-zinc-200 bg-zinc-50 p-4 space-y-2">
-								<div class="text-xs font-semibold text-zinc-900">Opsi A — Redirect Langsung</div>
-								<p class="text-xs text-zinc-600">
-									Arahkan browser user ke <code class="font-mono">redirect_url</code> (<code class="font-mono">{ baseURL }/pay/&#123;token&#125;</code>). Setelah simulasi selesai, tombol kembali akan mengarah ke <code class="font-mono">Finish URL</code> merchant.
-								</p>
-							</div>
-							<div class="rounded-lg border border-zinc-200 bg-zinc-50 p-4 space-y-2">
-								<div class="text-xs font-semibold text-zinc-900">Opsi B — Popup window.snap.pay()</div>
-								<p class="text-xs text-zinc-600">
-									Muat script <code class="font-mono">{ baseURL }/snap/snap.js</code> lalu panggil <code class="font-mono">window.snap.pay(token, callbacks)</code>.
-								</p>
-							</div>
+				<h3 class="text-lg font-semibold">3. Snap API &amp; Popup snap.js</h3>
+				@components.Card("") {
+					<div class="card-body gap-5">
+						<div class="flex flex-wrap items-center gap-2">
+							@components.Badge("POST", "success")
+							<code class="text-sm font-mono font-semibold">/snap/v1/transactions</code>
 						</div>
-						@docsCodeBlock("HTML + JS (Popup Snap)", snapJSExample(baseURL))
+						<p class="text-sm text-base-content/80">
+							Membuat transaksi Snap dan mengembalikan <code class="rounded bg-base-200 px-1.5 py-0.5 text-xs font-mono">token</code> serta <code class="rounded bg-base-200 px-1.5 py-0.5 text-xs font-mono">redirect_url</code>.
+						</p>
+
+						<!-- Language Tabs -->
+						<div role="tablist" class="tabs tabs-border">
+							<button type="button" role="tab" @click="tab = 'curl'" :class="tab === 'curl' ? 'tab tab-active font-semibold' : 'tab'">cURL</button>
+							<button type="button" role="tab" @click="tab = 'node'" :class="tab === 'node' ? 'tab tab-active font-semibold' : 'tab'">Node.js (fetch)</button>
+							<button type="button" role="tab" @click="tab = 'go'" :class="tab === 'go' ? 'tab tab-active font-semibold' : 'tab'">Go (net/http)</button>
+						</div>
+
+						<div x-show="tab === 'curl'">
+							@docsCodeBlock("cURL", snapCurlExample(baseURL))
+						</div>
+						<div x-show="tab === 'node'" x-cloak>
+							@docsCodeBlock("JavaScript / Node.js", snapNodeExample(baseURL))
+						</div>
+						<div x-show="tab === 'go'" x-cloak>
+							@docsCodeBlock("Go", snapGoExample(baseURL))
+						</div>
+
+						<div class="space-y-2">
+							<p class="text-xs font-medium text-base-content/80">Response (201 Created):</p>
+							@docsCodeBlock("JSON", snapResponseExample(baseURL))
+						</div>
+
+						<div class="divider my-0"></div>
+
+						<div class="space-y-3">
+							<h4 class="text-sm font-semibold">Cara Menampilkan Halaman Bayar di Frontend</h4>
+							<div class="grid gap-4 md:grid-cols-2">
+								<div class="rounded-box border border-base-300 bg-base-200/70 p-4 space-y-2">
+									<div class="text-xs font-semibold">Opsi A — Redirect Langsung</div>
+									<p class="text-xs text-base-content/75">
+										Arahkan browser user ke <code class="font-mono">redirect_url</code> (<code class="font-mono">{ baseURL }/pay/&#123;token&#125;</code>). Setelah simulasi selesai, tombol kembali akan mengarah ke <code class="font-mono">Finish URL</code> merchant.
+									</p>
+								</div>
+								<div class="rounded-box border border-base-300 bg-base-200/70 p-4 space-y-2">
+									<div class="text-xs font-semibold">Opsi B — Popup window.snap.pay()</div>
+									<p class="text-xs text-base-content/75">
+										Muat script <code class="font-mono">{ baseURL }/snap/snap.js</code> lalu panggil <code class="font-mono">window.snap.pay(token, callbacks)</code>.
+									</p>
+								</div>
+							</div>
+							@docsCodeBlock("HTML + JS (Popup Snap)", snapJSExample(baseURL))
+						</div>
 					</div>
 				}
 			</section>
 
 			<!-- 4. Core API -->
 			<section id="core-api" class="scroll-mt-6 space-y-3">
-				<h3 class="text-lg font-semibold text-zinc-900">4. Core API (/v2)</h3>
-				@components.Card("p-6 space-y-5") {
-					<p class="text-sm text-zinc-600">
-						Cocok jika aplikasi Anda membuat custom checkout UI sendiri tanpa halaman Snap.
-					</p>
+				<h3 class="text-lg font-semibold">4. Core API (/v2)</h3>
+				@components.Card("") {
+					<div class="card-body gap-5">
+						<p class="text-sm text-base-content/80">
+							Cocok jika aplikasi Anda membuat custom checkout UI sendiri tanpa halaman Snap.
+						</p>
 
-					<div class="overflow-x-auto">
-						<table class="w-full text-left text-xs">
-							<thead class="border-b border-zinc-200 text-zinc-500">
-								<tr>
-									<th class="py-2 pr-4 font-medium">Method &amp; Path</th>
-									<th class="py-2 pr-4 font-medium">Fungsi</th>
-									<th class="py-2 font-medium">Catatan</th>
-								</tr>
-							</thead>
-							<tbody class="divide-y divide-zinc-100 text-zinc-700">
-								<tr>
-									<td class="py-2.5 pr-4 font-mono font-medium">POST /v2/charge</td>
-									<td class="py-2.5 pr-4">Buat transaksi langsung dengan metode bayar</td>
-									<td class="py-2.5">Status awal langsung <code class="font-mono">pending</code> + VA/QR generated</td>
-								</tr>
-								<tr>
-									<td class="py-2.5 pr-4 font-mono font-medium">GET /v2/&#123;order_id&#125;/status</td>
-									<td class="py-2.5 pr-4">Ambil status transaksi terbaru</td>
-									<td class="py-2.5">Mengembalikan <code class="font-mono">signature_key</code> &amp; detail pembayaran</td>
-								</tr>
-								<tr>
-									<td class="py-2.5 pr-4 font-mono font-medium">POST /v2/&#123;order_id&#125;/cancel</td>
-									<td class="py-2.5 pr-4">Batalkan transaksi (<code class="font-mono">cancel</code>)</td>
-									<td class="py-2.5">Hanya berlaku untuk status <code class="font-mono">created</code> / <code class="font-mono">pending</code></td>
-								</tr>
-								<tr>
-									<td class="py-2.5 pr-4 font-mono font-medium">POST /v2/&#123;order_id&#125;/expire</td>
-									<td class="py-2.5 pr-4">Kedaluwarsakan transaksi (<code class="font-mono">expire</code>)</td>
-									<td class="py-2.5">Memicu webhook <code class="font-mono">expire</code> ke merchant</td>
-								</tr>
-							</tbody>
-						</table>
-					</div>
-
-					<div class="grid gap-4 md:grid-cols-2">
-						<div class="space-y-2">
-							<p class="text-xs font-semibold text-zinc-800">Contoh Charge Virtual Account (BCA / BNI / BRI / Mandiri / Permata):</p>
-							@docsCodeBlock("cURL", coreVACurlExample(baseURL))
+						<div class="overflow-x-auto">
+							<table class="table table-sm">
+								<thead>
+									<tr>
+										<th>Method &amp; Path</th>
+										<th>Fungsi</th>
+										<th>Catatan</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td class="font-mono font-medium">POST /v2/charge</td>
+										<td>Buat transaksi langsung dengan metode bayar</td>
+										<td>Status awal langsung <code class="font-mono">pending</code> + VA/QR generated</td>
+									</tr>
+									<tr>
+										<td class="font-mono font-medium">GET /v2/&#123;order_id&#125;/status</td>
+										<td>Ambil status transaksi terbaru</td>
+										<td>Mengembalikan <code class="font-mono">signature_key</code> &amp; detail pembayaran</td>
+									</tr>
+									<tr>
+										<td class="font-mono font-medium">POST /v2/&#123;order_id&#125;/cancel</td>
+										<td>Batalkan transaksi (<code class="font-mono">cancel</code>)</td>
+										<td>Hanya berlaku untuk status <code class="font-mono">created</code> / <code class="font-mono">pending</code></td>
+									</tr>
+									<tr>
+										<td class="font-mono font-medium">POST /v2/&#123;order_id&#125;/expire</td>
+										<td>Kedaluwarsakan transaksi (<code class="font-mono">expire</code>)</td>
+										<td>Memicu webhook <code class="font-mono">expire</code> ke merchant</td>
+									</tr>
+								</tbody>
+							</table>
 						</div>
-						<div class="space-y-2">
-							<p class="text-xs font-semibold text-zinc-800">Contoh Charge E-Wallet / QRIS (qris, gopay, shopeepay):</p>
-							@docsCodeBlock("cURL", coreQRISCurlExample(baseURL))
+
+						<div class="grid gap-4 md:grid-cols-2">
+							<div class="space-y-2">
+								<p class="text-xs font-semibold">Contoh Charge Virtual Account (BCA / BNI / BRI / Mandiri / Permata):</p>
+								@docsCodeBlock("cURL", coreVACurlExample(baseURL))
+							</div>
+							<div class="space-y-2">
+								<p class="text-xs font-semibold">Contoh Charge E-Wallet / QRIS (qris, gopay, shopeepay):</p>
+								@docsCodeBlock("cURL", coreQRISCurlExample(baseURL))
+							</div>
 						</div>
 					</div>
 				}
@@ -196,53 +208,59 @@ templ DocsPage(baseURL string) {
 
 			<!-- 5. Simulator & State Machine -->
 			<section id="simulator" class="scroll-mt-6 space-y-3">
-				<h3 class="text-lg font-semibold text-zinc-900">5. Simulator Checkout &amp; State Machine</h3>
-				@components.Card("p-6 space-y-4") {
-					<p class="text-sm text-zinc-600 leading-relaxed">
-						Status transaksi mengikuti aturan ketat seperti Midtrans. Status final bersifat <strong>immutable</strong> (tidak bisa diubah lagi setelah tercapai).
-					</p>
-					<div class="flex flex-wrap items-center gap-2 text-xs">
-						@components.StatusBadge("created")
-						<span class="text-zinc-400">-&gt;</span>
-						@components.StatusBadge("pending")
-						<span class="text-zinc-400">-&gt;</span>
-						@components.StatusBadge("settlement")
-						<span class="text-zinc-400">/</span>
-						@components.StatusBadge("deny")
-						<span class="text-zinc-400">/</span>
-						@components.StatusBadge("cancel")
-						<span class="text-zinc-400">/</span>
-						@components.StatusBadge("expire")
+				<h3 class="text-lg font-semibold">5. Simulator Checkout &amp; State Machine</h3>
+				@components.Card("") {
+					<div class="card-body gap-4">
+						<p class="text-sm text-base-content/80 leading-relaxed">
+							Status transaksi mengikuti aturan ketat seperti Midtrans. Status final bersifat <strong>immutable</strong> (tidak bisa diubah lagi setelah tercapai).
+						</p>
+						<div class="flex flex-wrap items-center gap-2 text-xs">
+							@components.StatusBadge("created")
+							<span class="opacity-50">-&gt;</span>
+							@components.StatusBadge("pending")
+							<span class="opacity-50">-&gt;</span>
+							@components.StatusBadge("settlement")
+							<span class="opacity-50">/</span>
+							@components.StatusBadge("deny")
+							<span class="opacity-50">/</span>
+							@components.StatusBadge("cancel")
+							<span class="opacity-50">/</span>
+							@components.StatusBadge("expire")
+						</div>
+						<ul class="list-disc list-inside space-y-1.5 text-sm text-base-content/80">
+							<li><strong>Halaman Checkout (<code class="font-mono text-xs">/pay/&#123;token&#125;</code>):</strong> User memilih channel pembayaran, lalu dapat menekan tombol simulasi <em>Simulasikan Bayar Sukses</em> (<code class="font-mono text-xs">settlement</code>), <em>Tolak</em> (<code class="font-mono text-xs">deny</code>), atau <em>Expire</em> (<code class="font-mono text-xs">expire</code>).</li>
+							<li><strong>Admin Dashboard (<a href="/admin/transactions" class="link link-primary">Transactions</a>):</strong> Admin juga bisa mensimulasikan aksi pembayaran pada detail transaksi Core API maupun Snap.</li>
+							<li><strong>Auto-Expire Worker:</strong> Background worker berjalan setiap 30 detik untuk otomatis mengubah transaksi <code class="font-mono text-xs">created</code>/<code class="font-mono text-xs">pending</code> yang melewati <code class="font-mono text-xs">expiry_time</code> menjadi <code class="font-mono text-xs">expire</code> dan mengirim webhook.</li>
+						</ul>
 					</div>
-					<ul class="list-disc list-inside space-y-1.5 text-sm text-zinc-600">
-						<li><strong>Halaman Checkout (<code class="font-mono text-xs">/pay/&#123;token&#125;</code>):</strong> User memilih channel pembayaran, lalu dapat menekan tombol simulasi <em>Simulasikan Bayar Sukses</em> (<code class="font-mono text-xs">settlement</code>), <em>Tolak</em> (<code class="font-mono text-xs">deny</code>), atau <em>Expire</em> (<code class="font-mono text-xs">expire</code>).</li>
-						<li><strong>Admin Dashboard (<a href="/admin/transactions" class="underline text-zinc-900">Transactions</a>):</strong> Admin juga bisa mensimulasikan aksi pembayaran pada detail transaksi Core API maupun Snap.</li>
-						<li><strong>Auto-Expire Worker:</strong> Background worker berjalan setiap 30 detik untuk otomatis mengubah transaksi <code class="font-mono text-xs">created</code>/<code class="font-mono text-xs">pending</code> yang melewati <code class="font-mono text-xs">expiry_time</code> menjadi <code class="font-mono text-xs">expire</code> dan mengirim webhook.</li>
-					</ul>
 				}
 			</section>
 
 			<!-- 6. Webhook & Signature -->
 			<section id="webhook" class="scroll-mt-6 space-y-3">
-				<h3 class="text-lg font-semibold text-zinc-900">6. Webhook &amp; Verifikasi Signature Key</h3>
-				@components.Card("p-6 space-y-4") {
-					<p class="text-sm text-zinc-600 leading-relaxed">
-						Setiap perubahan status transaksi akan mengirim HTTP <code class="rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-mono">POST</code> asinkron ke <strong>Notification URL</strong> merchant. Jika gagal (non-2xx atau timeout), engine melakukan auto-retry hingga 3 kali. Anda juga bisa menekan <strong>Manual Retry</strong> pada detail transaksi.
-					</p>
-					<div class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800">
-						<strong>Rumus Signature Key:</strong>
-						<code class="ml-1 font-mono">SHA512(order_id + status_code + gross_amount + server_key)</code>
-						<span class="block mt-1 text-amber-700">Catatan: <code class="font-mono">gross_amount</code> dikirim sebagai string angka bulat, misal <code class="font-mono">"150000"</code>.</span>
-					</div>
-					@docsCodeBlock("Contoh Payload Webhook (POST ke Notification URL)", webhookPayloadExample())
-					<div class="grid gap-4 md:grid-cols-2">
-						<div class="space-y-2">
-							<p class="text-xs font-semibold text-zinc-800">Verifikasi di Node.js / Express:</p>
-							@docsCodeBlock("JavaScript", verifyNodeExample())
+				<h3 class="text-lg font-semibold">6. Webhook &amp; Verifikasi Signature Key</h3>
+				@components.Card("") {
+					<div class="card-body gap-4">
+						<p class="text-sm text-base-content/80 leading-relaxed">
+							Setiap perubahan status transaksi akan mengirim HTTP <code class="rounded bg-base-200 px-1.5 py-0.5 text-xs font-mono">POST</code> asinkron ke <strong>Notification URL</strong> merchant. Jika gagal (non-2xx atau timeout), engine melakukan auto-retry hingga 3 kali. Anda juga bisa menekan <strong>Manual Retry</strong> pada detail transaksi.
+						</p>
+						<div role="alert" class="alert alert-warning alert-soft text-xs">
+							<div>
+								<strong>Rumus Signature Key:</strong>
+								<code class="ml-1 font-mono">SHA512(order_id + status_code + gross_amount + server_key)</code>
+								<div class="mt-1 opacity-80">Catatan: <code class="font-mono">gross_amount</code> dikirim sebagai string angka bulat, misal <code class="font-mono">"150000"</code>.</div>
+							</div>
 						</div>
-						<div class="space-y-2">
-							<p class="text-xs font-semibold text-zinc-800">Verifikasi di Go:</p>
-							@docsCodeBlock("Go", verifyGoExample())
+						@docsCodeBlock("Contoh Payload Webhook (POST ke Notification URL)", webhookPayloadExample())
+						<div class="grid gap-4 md:grid-cols-2">
+							<div class="space-y-2">
+								<p class="text-xs font-semibold">Verifikasi di Node.js / Express:</p>
+								@docsCodeBlock("JavaScript", verifyNodeExample())
+							</div>
+							<div class="space-y-2">
+								<p class="text-xs font-semibold">Verifikasi di Go:</p>
+								@docsCodeBlock("Go", verifyGoExample())
+							</div>
 						</div>
 					</div>
 				}
@@ -250,48 +268,52 @@ templ DocsPage(baseURL string) {
 
 			<!-- 7. Environment & Migrasi -->
 			<section id="env" class="scroll-mt-6 space-y-3">
-				<h3 class="text-lg font-semibold text-zinc-900">7. Konfigurasi Environment &amp; Migrasi ke Production</h3>
-				@components.Card("p-6 space-y-4") {
-					<div class="overflow-x-auto">
-						<table class="w-full text-left text-xs">
-							<thead class="border-b border-zinc-200 text-zinc-500">
-								<tr>
-									<th class="py-2 pr-4 font-medium">Variabel</th>
-									<th class="py-2 pr-4 font-medium">Default</th>
-									<th class="py-2 font-medium">Keterangan</th>
-								</tr>
-							</thead>
-							<tbody class="divide-y divide-zinc-100 text-zinc-700">
-								<tr>
-									<td class="py-2 pr-4 font-mono">PORT</td>
-									<td class="py-2 pr-4 font-mono">8080</td>
-									<td class="py-2">Port HTTP server</td>
-								</tr>
-								<tr>
-									<td class="py-2 pr-4 font-mono">BASE_URL</td>
-									<td class="py-2 pr-4 font-mono">http://localhost:8080</td>
-									<td class="py-2">Base URL publik untuk <code class="font-mono">redirect_url</code> Snap</td>
-								</tr>
-								<tr>
-									<td class="py-2 pr-4 font-mono">DB_PATH</td>
-									<td class="py-2 pr-4 font-mono">pg-fake.db</td>
-									<td class="py-2">Lokasi file database SQLite</td>
-								</tr>
-								<tr>
-									<td class="py-2 pr-4 font-mono">ADMIN_USER / ADMIN_PASSWORD</td>
-									<td class="py-2 pr-4 font-mono">admin / admin123</td>
-									<td class="py-2">Kredensial login Admin Dashboard</td>
-								</tr>
-								<tr>
-									<td class="py-2 pr-4 font-mono">SESSION_SECRET</td>
-									<td class="py-2 pr-4 font-mono">pg-fake-dev-secret-change-me</td>
-									<td class="py-2">Secret penandatangan cookie sesi admin</td>
-								</tr>
-							</tbody>
-						</table>
-					</div>
-					<div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-800">
-						<strong>Migrasi ke Midtrans Asli:</strong> Saat aplikasi portofolio Anda siap memakai Midtrans Sandbox/Production sungguhan, cukup ubah <code class="font-mono">MIDTRANS_BASE_URL</code>, <code class="font-mono">MIDTRANS_SERVER_KEY</code>, dan URL script <code class="font-mono">snap.js</code> di <code class="font-mono">.env</code> tanpa mengubah logika checkout maupun handler webhook Anda.
+				<h3 class="text-lg font-semibold">7. Konfigurasi Environment &amp; Migrasi ke Production</h3>
+				@components.Card("") {
+					<div class="card-body gap-4">
+						<div class="overflow-x-auto">
+							<table class="table table-sm">
+								<thead>
+									<tr>
+										<th>Variabel</th>
+										<th>Default</th>
+										<th>Keterangan</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td class="font-mono">PORT</td>
+										<td class="font-mono">8080</td>
+										<td>Port HTTP server</td>
+									</tr>
+									<tr>
+										<td class="font-mono">BASE_URL</td>
+										<td class="font-mono">http://localhost:8080</td>
+										<td>Base URL publik untuk <code class="font-mono">redirect_url</code> Snap</td>
+									</tr>
+									<tr>
+										<td class="font-mono">DB_PATH</td>
+										<td class="font-mono">pg-fake.db</td>
+										<td>Lokasi file database SQLite</td>
+									</tr>
+									<tr>
+										<td class="font-mono">ADMIN_USER / ADMIN_PASSWORD</td>
+										<td class="font-mono">admin / admin123</td>
+										<td>Kredensial login Admin Dashboard</td>
+									</tr>
+									<tr>
+										<td class="font-mono">SESSION_SECRET</td>
+										<td class="font-mono">pg-fake-dev-secret-change-me</td>
+										<td>Secret penandatangan cookie sesi admin</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<div role="alert" class="alert alert-success alert-soft text-xs">
+							<div>
+								<strong>Migrasi ke Midtrans Asli:</strong> Saat aplikasi portofolio Anda siap memakai Midtrans Sandbox/Production sungguhan, cukup ubah <code class="font-mono">MIDTRANS_BASE_URL</code>, <code class="font-mono">MIDTRANS_SERVER_KEY</code>, dan URL script <code class="font-mono">snap.js</code> di <code class="font-mono">.env</code> tanpa mengubah logika checkout maupun handler webhook Anda.
+							</div>
+						</div>
 					</div>
 				}
 			</section>
@@ -300,26 +322,19 @@ templ DocsPage(baseURL string) {
 }
 
 templ docsCodeBlock(label string, code string) {
-	<div x-data="{ copied: false }" class="rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-100 overflow-hidden shadow-xs">
-		<div class="flex items-center justify-between border-b border-zinc-800/90 bg-zinc-900/90 px-3.5 py-2 text-[11px] text-zinc-400">
-			<div class="flex items-center gap-2">
-				<span class="flex items-center gap-1">
-					<span class="h-2 w-2 rounded-full bg-red-500/70"></span>
-					<span class="h-2 w-2 rounded-full bg-amber-500/70"></span>
-					<span class="h-2 w-2 rounded-full bg-emerald-500/70"></span>
-				</span>
-				<span class="font-medium text-zinc-300">{ label }</span>
-			</div>
+	<div x-data="{ copied: false }" class="mockup-code bg-neutral text-neutral-content shadow-xs relative">
+		<div class="flex items-center justify-between px-5 pb-2 pt-0 border-b border-neutral-content/10 mb-2">
+			<span class="text-[11px] font-medium text-neutral-content/70">{ label }</span>
 			<button
 				type="button"
 				@click="if (navigator.clipboard) { navigator.clipboard.writeText($refs.code.textContent); copied = true; setTimeout(() => copied = false, 1500); }"
-				class="rounded-md border border-zinc-700 bg-zinc-800 px-2.5 py-0.5 text-[11px] font-medium text-zinc-200 hover:bg-zinc-700 transition-colors cursor-pointer"
+				class="btn btn-xs btn-ghost text-neutral-content"
 			>
 				<span x-show="!copied">Copy</span>
-				<span x-show="copied" x-cloak class="text-emerald-400">Copied!</span>
+				<span x-show="copied" x-cloak class="text-success">Copied!</span>
 			</button>
 		</div>
-		<pre class="overflow-x-auto p-4 text-xs leading-relaxed font-mono text-zinc-100"><code x-ref="code">{ code }</code></pre>
+		<pre class="overflow-x-auto px-5 pb-1 text-xs leading-relaxed"><code x-ref="code">{ code }</code></pre>
 	</div>
 }
 

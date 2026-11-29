@@ -6,7 +6,7 @@ Aturan khusus untuk seluruh komponen UI di `internal/platform/ui/` dan `internal
 
 ## 1. Templ & HTML Rendering
 - **No HTML Strings in Go:** Seluruh markup HTML/partial wajib ditulis di file `.templ`. Dilarang merangkai HTML menggunakan `fmt.Sprintf` atau string literal di handler Go.
-- **Komponen UI Konsisten:** Gunakan komponen dasar dari `internal/platform/ui/components/` (Button, Card, Badge, Input, Table, Modal) agar tampilan dashboard & checkout seragam ala shadcn/ui.
+- **Komponen UI Konsisten (DaisyUI):** Gunakan **DaisyUI** (`@plugin "daisyui"` di `assets/css/input.css`) beserta semantic class-nya (`btn`, `card`, `badge`, `input`, `select`, `table`, `modal`, `alert`, `menu`, `drawer`, `stats`, `navbar`, `mockup-code`, dll.) dan komponen dasar dari `internal/platform/ui/components/` agar tampilan dashboard & checkout seragam, bersih, dan mendukung theme `light` / `dark` melalui atribut `data-theme`.
 ---
 
 ## 2. Aset Statis & Single Binary

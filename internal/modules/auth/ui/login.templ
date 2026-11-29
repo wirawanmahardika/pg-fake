@@ -7,60 +7,59 @@ import (
 
 templ LoginPage(errMsg string) {
 	@layouts.Base("Login Admin") {
-		<div class="relative min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-zinc-100 via-zinc-50 to-white dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950">
+		<div class="relative min-h-screen flex items-center justify-center p-4 bg-base-200">
 			<button
 				type="button"
-				x-data="{ dark: document.documentElement.classList.contains('dark') }"
+				x-data="{ dark: document.documentElement.getAttribute('data-theme') === 'dark' }"
 				@click="dark = window.toggleTheme()"
-				class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 px-3 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-200 shadow-xs hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+				class="btn btn-outline btn-xs gap-1.5 absolute top-4 right-4"
 			>
 				<span x-text="dark ? 'Light Mode' : 'Dark Mode'"></span>
 			</button>
-			<div class="w-full max-w-sm space-y-4">
-				@components.Card("p-7 space-y-6 shadow-md border-zinc-200/90 dark:border-zinc-800") {
-					<div class="space-y-2 text-center">
-						<div class="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-900 dark:bg-zinc-100 text-sm font-bold text-white dark:text-zinc-900 shadow-sm">
-							PG
+			<div class="w-full max-w-sm">
+				@components.Card("shadow-lg") {
+					<div class="card-body gap-5 p-7">
+						<div class="space-y-2 text-center">
+							<div class="mx-auto flex h-11 w-11 items-center justify-center rounded-box bg-primary text-sm font-bold text-primary-content shadow-sm">
+								PG
+							</div>
+							<div>
+								<h1 class="text-xl font-bold tracking-tight">pg-fake Admin</h1>
+								<p class="mt-1 text-xs text-base-content/70">Masuk untuk mengelola merchant &amp; simulasi transaksi</p>
+							</div>
 						</div>
-						<div>
-							<h1 class="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">pg-fake Admin</h1>
-							<p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">Masuk untuk mengelola merchant &amp; simulasi transaksi</p>
-						</div>
+
+						@components.AlertError(errMsg)
+
+						<form method="POST" action="/admin/login" class="space-y-4">
+							<fieldset class="fieldset">
+								<legend class="fieldset-legend text-xs font-medium">Username</legend>
+								<input
+									id="username"
+									name="username"
+									type="text"
+									required
+									autofocus
+									placeholder="admin"
+									class="input input-bordered w-full"
+								/>
+							</fieldset>
+							<fieldset class="fieldset">
+								<legend class="fieldset-legend text-xs font-medium">Password</legend>
+								<input
+									id="password"
+									name="password"
+									type="password"
+									required
+									placeholder="••••••••"
+									class="input input-bordered w-full"
+								/>
+							</fieldset>
+							<button type="submit" class="btn btn-primary btn-block">
+								Masuk
+							</button>
+						</form>
 					</div>
-
-					@components.AlertError(errMsg)
-
-					<form method="POST" action="/admin/login" class="space-y-4">
-						<div class="space-y-1.5">
-							<label for="username" class="block text-sm font-medium text-zinc-900 dark:text-zinc-200">Username</label>
-							<input
-								id="username"
-								name="username"
-								type="text"
-								required
-								autofocus
-								placeholder="admin"
-								class="flex h-9 w-full rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-1 text-sm text-zinc-900 dark:text-zinc-100 shadow-xs transition-colors placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-400"
-							/>
-						</div>
-						<div class="space-y-1.5">
-							<label for="password" class="block text-sm font-medium text-zinc-900 dark:text-zinc-200">Password</label>
-							<input
-								id="password"
-								name="password"
-								type="password"
-								required
-								placeholder="••••••••"
-								class="flex h-9 w-full rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-1 text-sm text-zinc-900 dark:text-zinc-100 shadow-xs transition-colors placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-400"
-							/>
-						</div>
-						<button
-							type="submit"
-							class="w-full inline-flex items-center justify-center rounded-md bg-zinc-900 dark:bg-zinc-100 px-4 py-2 text-sm font-medium text-white dark:text-zinc-900 shadow-xs hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors cursor-pointer"
-						>
-							Masuk
-						</button>
-					</form>
 				}
 			</div>
 		</div>

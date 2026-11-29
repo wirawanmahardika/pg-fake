@@ -9,37 +9,37 @@ import (
 
 templ CheckoutPage(v CheckoutView, errMsg string) {
 	@layouts.Base("Pembayaran " + v.OrderID) {
-		<div class="min-h-screen bg-gradient-to-br from-zinc-100 via-zinc-50 to-zinc-100 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950 py-6 px-4 flex flex-col items-center justify-center">
+		<div class="min-h-screen bg-base-200 py-6 px-4 flex flex-col items-center justify-center">
 			<div class="w-full max-w-md space-y-4">
 				<!-- Snap Header Card -->
-				@components.Card("overflow-hidden shadow-lg border-zinc-200/90 dark:border-zinc-800") {
-					<div class="bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-800 text-white p-5 space-y-3">
+				@components.Card("overflow-hidden shadow-xl") {
+					<div class="bg-neutral text-neutral-content p-5 space-y-3">
 						<div class="flex items-center justify-between">
 							<div class="flex items-center gap-2">
-								<span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 text-xs font-bold">PG</span>
-								<span class="text-sm font-semibold text-zinc-100">{ v.MerchantName }</span>
+								<span class="inline-flex h-7 w-7 items-center justify-center rounded-btn bg-primary text-primary-content text-xs font-bold">PG</span>
+								<span class="text-sm font-semibold">{ v.MerchantName }</span>
 							</div>
-							<span class="inline-flex items-center gap-1 rounded-full border border-amber-400/30 bg-amber-400/15 px-2.5 py-0.5 text-[10px] font-semibold text-amber-300">
-								<span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+							<span class="badge badge-warning badge-soft badge-xs gap-1 font-semibold">
+								<span class="status status-warning status-xs"></span>
 								FAKE SANDBOX
 							</span>
 						</div>
 						<div class="flex items-baseline justify-between pt-1">
 							<div>
-								<div class="text-xs text-zinc-400">Total Pembayaran</div>
-								<div class="text-2xl font-bold tracking-tight">{ formatIDR(v.GrossAmount) }</div>
+								<div class="text-xs text-neutral-content/70">Total Pembayaran</div>
+								<div class="text-2xl font-bold tracking-tight tabular-nums">{ formatIDR(v.GrossAmount) }</div>
 							</div>
 							<div
 								class="text-right"
 								x-data={ fmt.Sprintf("countdown(%d)", v.ExpiryUnix) }
 								x-init="start()"
 							>
-								<div class="text-[11px] text-zinc-400">Batas Waktu</div>
-								<div class="font-mono text-xs font-semibold text-amber-300" x-text="formatted"></div>
+								<div class="text-[11px] text-neutral-content/70">Batas Waktu</div>
+								<div class="font-mono text-xs font-semibold text-warning" x-text="formatted"></div>
 							</div>
 						</div>
-						<div class="flex items-center justify-between border-t border-white/10 pt-2.5 text-xs text-zinc-400">
-							<span>Order ID: <span class="font-mono text-zinc-200">{ v.OrderID }</span></span>
+						<div class="flex items-center justify-between border-t border-neutral-content/15 pt-2.5 text-xs text-neutral-content/70">
+							<span>Order ID: <span class="font-mono text-neutral-content">{ v.OrderID }</span></span>
 							@components.StatusBadge(v.Status)
 						</div>
 					</div>
@@ -50,7 +50,7 @@ templ CheckoutPage(v CheckoutView, errMsg string) {
 					</div>
 				}
 
-				<p class="text-center text-xs text-zinc-500">
+				<p class="text-center text-xs text-base-content/60">
 					Powered by <strong>pg-fake</strong> — Midtrans-Compatible Portfolio Simulator
 				</p>
 			</div>
@@ -89,20 +89,20 @@ templ CheckoutBody(v CheckoutView, errMsg string) {
 		@components.AlertError(errMsg)
 
 		if len(v.Items) > 0 {
-			<div x-data="{ openItems: false }" class="rounded-lg border border-zinc-200 bg-zinc-50/70 p-3">
+			<div x-data="{ openItems: false }" class="rounded-box border border-base-300 bg-base-200/70 p-3">
 				<button
 					type="button"
 					@click="openItems = !openItems"
-					class="flex w-full items-center justify-between text-xs font-medium text-zinc-700 cursor-pointer"
+					class="flex w-full items-center justify-between text-xs font-medium cursor-pointer"
 				>
 					<span>Rincian Pesanan ({ fmt.Sprintf("%d", len(v.Items)) } item)</span>
-					<span x-text="openItems ? 'Tutup' : 'Lihat'"></span>
+					<span x-text="openItems ? 'Tutup' : 'Lihat'" class="link link-primary"></span>
 				</button>
-				<div x-show="openItems" x-cloak class="mt-2.5 space-y-1.5 border-t border-zinc-200 pt-2 text-xs">
+				<div x-show="openItems" x-cloak class="mt-2.5 space-y-1.5 border-t border-base-300 pt-2 text-xs">
 					for _, it := range v.Items {
-						<div class="flex justify-between text-zinc-600">
+						<div class="flex justify-between text-base-content/80">
 							<span>{ it.Name } &times; { fmt.Sprintf("%d", it.Quantity) }</span>
-							<span class="font-medium text-zinc-900">{ formatIDR(it.Price * int64(it.Quantity)) }</span>
+							<span class="font-medium tabular-nums">{ formatIDR(it.Price * int64(it.Quantity)) }</span>
 						</div>
 					}
 				</div>
@@ -121,10 +121,10 @@ templ CheckoutBody(v CheckoutView, errMsg string) {
 
 templ PaymentMethodSelector(token string) {
 	<div class="space-y-3">
-		<div class="text-sm font-semibold text-zinc-900">Pilih Metode Pembayaran</div>
+		<div class="text-sm font-semibold">Pilih Metode Pembayaran</div>
 
 		<div class="space-y-2">
-			<div class="text-xs font-medium uppercase tracking-wider text-zinc-500">Virtual Account</div>
+			<div class="text-xs font-medium uppercase tracking-wider text-base-content/60">Virtual Account</div>
 			<div class="grid grid-cols-2 gap-2">
 				@methodButton(token, "bank_transfer", "bca", "BCA Virtual Account")
 				@methodButton(token, "bank_transfer", "bni", "BNI Virtual Account")
@@ -134,7 +134,7 @@ templ PaymentMethodSelector(token string) {
 		</div>
 
 		<div class="space-y-2 pt-1">
-			<div class="text-xs font-medium uppercase tracking-wider text-zinc-500">QRIS &amp; E-Wallet</div>
+			<div class="text-xs font-medium uppercase tracking-wider text-base-content/60">QRIS &amp; E-Wallet</div>
 			<div class="grid grid-cols-2 gap-2">
 				@methodButton(token, "qris", "qris", "QRIS")
 				@methodButton(token, "gopay", "gopay", "GoPay")
@@ -152,57 +152,57 @@ templ methodButton(token, paymentType, channel, label string) {
 		hx-vals={ fmt.Sprintf(`{"payment_type": %q, "channel": %q}`, paymentType, channel) }
 		hx-target="#checkout-body"
 		hx-swap="innerHTML"
-		class="flex items-center justify-between rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-left text-xs font-medium text-zinc-800 hover:border-zinc-900 hover:bg-zinc-50 transition-colors cursor-pointer"
+		class="btn btn-outline btn-sm justify-between h-auto py-2.5 text-left font-medium"
 	>
 		<span>{ label }</span>
-		<span class="text-zinc-400">&rarr;</span>
+		<span class="opacity-50">&rarr;</span>
 	</button>
 }
 
 templ PendingInstructionAndSimulator(v CheckoutView) {
 	<div class="space-y-4">
-		<div class="rounded-lg border border-zinc-200 bg-zinc-50 p-4 space-y-2">
+		<div class="rounded-box border border-base-300 bg-base-200/70 p-4 space-y-2">
 			<div class="flex items-center justify-between">
-				<span class="text-xs font-medium text-zinc-500 uppercase">{ v.PaymentChannel } ({ v.PaymentType })</span>
+				<span class="text-xs font-medium text-base-content/70 uppercase">{ v.PaymentChannel } ({ v.PaymentType })</span>
 				@components.StatusBadge(v.Status)
 			</div>
 			if v.VANumber != "" {
 				<div class="pt-1" x-data={ fmt.Sprintf("{ copied: false, val: %q }", v.VANumber) }>
-					<div class="text-xs text-zinc-500">Nomor Virtual Account</div>
+					<div class="text-xs text-base-content/60">Nomor Virtual Account</div>
 					<div class="flex items-center justify-between gap-2 mt-0.5">
-						<code class="text-lg font-bold font-mono tracking-wider text-zinc-900">{ v.VANumber }</code>
+						<code class="text-lg font-bold font-mono tracking-wider">{ v.VANumber }</code>
 						<button
 							type="button"
-							@click="navigator.clipboard.writeText(val); copied = true; setTimeout(() => copied = false, 1500)"
-							class="rounded border border-zinc-300 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-100 cursor-pointer"
+							@click="if (navigator.clipboard) { navigator.clipboard.writeText(val); copied = true; setTimeout(() => copied = false, 1500); }"
+							class="btn btn-outline btn-xs"
 						>
 							<span x-show="!copied">Salin</span>
-							<span x-show="copied" x-cloak class="text-emerald-600">Tersalin</span>
+							<span x-show="copied" x-cloak class="text-success">Tersalin</span>
 						</button>
 					</div>
 				</div>
 			} else if v.QRString != "" {
 				<div class="pt-2 text-center space-y-2">
-					<div class="mx-auto flex h-36 w-36 items-center justify-center rounded-lg border-2 border-dashed border-zinc-300 bg-white p-3">
+					<div class="mx-auto flex h-36 w-36 items-center justify-center rounded-box border-2 border-dashed border-base-300 bg-base-100 p-3">
 						<div class="text-center">
-							<div class="text-xs font-bold text-zinc-800">DUMMY QRIS</div>
-							<div class="mt-1 text-[10px] font-mono text-zinc-500 break-all">{ v.OrderID }</div>
+							<div class="text-xs font-bold">DUMMY QRIS</div>
+							<div class="mt-1 text-[10px] font-mono text-base-content/60 break-all">{ v.OrderID }</div>
 						</div>
 					</div>
-					<div class="text-[11px] text-zinc-500">Scan dummy QR atau gunakan panel simulator di bawah.</div>
+					<div class="text-[11px] text-base-content/60">Scan dummy QR atau gunakan panel simulator di bawah.</div>
 				</div>
 			} else {
-				<div class="text-xs text-zinc-600 pt-1">
+				<div class="text-xs text-base-content/80 pt-1">
 					Menunggu konfirmasi simulasi pembayaran untuk metode <strong>{ v.PaymentType }</strong>.
 				</div>
 			}
 		</div>
 
 		<!-- Developer Simulator Controls -->
-		<div class="rounded-lg border border-amber-200 bg-amber-50/70 p-4 space-y-3">
+		<div class="rounded-box border border-warning/40 bg-warning/10 p-4 space-y-3">
 			<div class="flex items-center justify-between">
-				<span class="text-xs font-semibold text-amber-900">Developer Simulator Controls</span>
-				<span class="text-[10px] font-medium text-amber-700">Memicu Webhook</span>
+				<span class="text-xs font-semibold">Developer Simulator Controls</span>
+				<span class="badge badge-warning badge-soft badge-xs font-medium">Memicu Webhook</span>
 			</div>
 			<div class="grid grid-cols-1 gap-2">
 				<button
@@ -211,7 +211,7 @@ templ PendingInstructionAndSimulator(v CheckoutView) {
 					hx-vals='{"action": "settlement"}'
 					hx-target="#checkout-body"
 					hx-swap="innerHTML"
-					class="w-full rounded-md bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors cursor-pointer"
+					class="btn btn-success btn-sm btn-block"
 				>
 					Simulasi Bayar Sukses (Settlement)
 				</button>
@@ -222,7 +222,7 @@ templ PendingInstructionAndSimulator(v CheckoutView) {
 						hx-vals='{"action": "deny"}'
 						hx-target="#checkout-body"
 						hx-swap="innerHTML"
-						class="rounded-md border border-red-200 bg-white px-3 py-2 text-xs font-medium text-red-700 hover:bg-red-50 cursor-pointer"
+						class="btn btn-error btn-outline btn-sm"
 					>
 						Simulasi Gagal (Deny)
 					</button>
@@ -232,7 +232,7 @@ templ PendingInstructionAndSimulator(v CheckoutView) {
 						hx-vals='{"action": "expire"}'
 						hx-target="#checkout-body"
 						hx-swap="innerHTML"
-						class="rounded-md border border-zinc-300 bg-white px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 cursor-pointer"
+						class="btn btn-outline btn-sm"
 					>
 						Simulasi Expire
 					</button>
@@ -245,27 +245,27 @@ templ PendingInstructionAndSimulator(v CheckoutView) {
 templ FinalStatusView(v CheckoutView) {
 	<div class="text-center space-y-4 py-2">
 		if v.Status == "settlement" || v.Status == "capture" {
-			<div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 text-xl font-bold">
+			<div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-success/15 text-success text-xl font-bold">
 				&#10003;
 			</div>
 			<div class="space-y-1">
-				<h3 class="text-base font-semibold text-zinc-900">Pembayaran Berhasil</h3>
-				<p class="text-xs text-zinc-500">Status transaksi: <strong>{ v.Status }</strong>. Webhook telah dikirim ke server merchant.</p>
+				<h3 class="text-base font-bold">Pembayaran Berhasil</h3>
+				<p class="text-xs text-base-content/70">Status transaksi: <strong>{ v.Status }</strong>. Webhook telah dikirim ke server merchant.</p>
 			</div>
 		} else {
-			<div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-red-700 text-xl font-bold">
+			<div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-error/15 text-error text-xl font-bold">
 				!
 			</div>
 			<div class="space-y-1">
-				<h3 class="text-base font-semibold text-zinc-900">Transaksi { v.Status }</h3>
-				<p class="text-xs text-zinc-500">Transaksi berada pada status final dan tidak dapat dibayar ulang.</p>
+				<h3 class="text-base font-bold">Transaksi { v.Status }</h3>
+				<p class="text-xs text-base-content/70">Transaksi berada pada status final dan tidak dapat dibayar ulang.</p>
 			</div>
 		}
 
 		if v.FinishURL != "" && !v.IsEmbed {
 			<a
 				href={ templ.SafeURL(v.FinishURL) }
-				class="inline-flex w-full items-center justify-center rounded-md bg-zinc-900 px-4 py-2 text-xs font-medium text-white hover:bg-zinc-800"
+				class="btn btn-primary btn-sm btn-block"
 			>
 				Kembali ke Aplikasi Merchant
 			</a>

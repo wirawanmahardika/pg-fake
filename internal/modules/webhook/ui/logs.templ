@@ -23,79 +23,81 @@ type WebhookLogView struct {
 
 templ WebhookLogsSection(txID string, logs []WebhookLogView) {
 	<div id="webhook-logs-section">
-		@components.Card("p-5 space-y-4") {
-			<div class="flex items-center justify-between">
-				<div>
-					<h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Webhook Delivery Logs</h3>
-					<p class="text-xs text-zinc-500 dark:text-zinc-400">Riwayat notifikasi HTTP POST ke server merchant beserta tombol retry manual.</p>
+		@components.Card("") {
+			<div class="card-body gap-4">
+				<div class="flex items-center justify-between">
+					<div>
+						<h3 class="card-title text-sm">Webhook Delivery Logs</h3>
+						<p class="text-xs text-base-content/70">Riwayat notifikasi HTTP POST ke server merchant beserta tombol retry manual.</p>
+					</div>
 				</div>
-			</div>
 
-			if len(logs) == 0 {
-				<div class="rounded-lg border border-dashed border-zinc-200 dark:border-zinc-700 p-6 text-center text-xs text-zinc-500 dark:text-zinc-400">
-					Belum ada log webhook (pastikan Notification URL merchant sudah diisi).
-				</div>
-			} else {
-				<div class="space-y-3">
-					for _, l := range logs {
-						<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 p-3.5 space-y-2" x-data="{ openPayload: false }">
-							<div class="flex flex-wrap items-center justify-between gap-2">
-								<div class="flex items-center gap-2 text-xs">
-									if l.IsSuccess {
-										@components.Badge(fmt.Sprintf("HTTP %d", l.ResponseStatus), "success")
-									} else if l.ResponseStatus > 0 {
-										@components.Badge(fmt.Sprintf("HTTP %d", l.ResponseStatus), "destructive")
-									} else {
-										@components.Badge("Network Error", "destructive")
-									}
-									<span class="font-medium text-zinc-900 dark:text-zinc-100">Event: { l.EventStatus }</span>
-									<span class="text-zinc-400">&bull;</span>
-									<span class="text-zinc-500 dark:text-zinc-400">Attempt #{ fmt.Sprintf("%d", l.Attempt) }</span>
-									<span class="text-zinc-400">&bull;</span>
-									<span class="text-zinc-500 dark:text-zinc-400">{ fmt.Sprintf("%d ms", l.LatencyMs) }</span>
-								</div>
-								<div class="flex items-center gap-2">
-									<span class="text-[11px] text-zinc-400">{ l.CreatedAt.Format("02 Jan 15:04:05") }</span>
-									<button
-										type="button"
-										@click="openPayload = !openPayload"
-										class="rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2 py-1 text-[11px] font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700 cursor-pointer"
-									>
-										<span x-text="openPayload ? 'Tutup JSON' : 'Lihat JSON'"></span>
-									</button>
-									<button
-										type="button"
-										hx-post={ fmt.Sprintf("/admin/webhooks/%d/retry", l.ID) }
-										hx-target="#webhook-logs-section"
-										hx-swap="outerHTML"
-										class="rounded bg-zinc-900 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-zinc-800 cursor-pointer"
-									>
-										Retry
-									</button>
-								</div>
-							</div>
-
-							<div class="font-mono text-[11px] text-zinc-500 truncate">POST { l.TargetURL }</div>
-							if l.ErrorMessage != "" {
-								<div class="text-xs text-red-600">{ l.ErrorMessage }</div>
-							}
-
-							<div x-show="openPayload" x-cloak class="space-y-2 pt-2 border-t border-zinc-100">
-								<div>
-									<div class="text-[11px] font-medium text-zinc-500 mb-1">Request Payload</div>
-									<pre class="overflow-x-auto rounded bg-zinc-900 p-2.5 text-[11px] text-zinc-100 font-mono">{ l.RequestPayload }</pre>
-								</div>
-								if l.ResponseBody != "" {
-									<div>
-										<div class="text-[11px] font-medium text-zinc-500 mb-1">Response Body</div>
-										<pre class="overflow-x-auto rounded bg-zinc-100 p-2.5 text-[11px] text-zinc-800 font-mono">{ l.ResponseBody }</pre>
+				if len(logs) == 0 {
+					<div class="rounded-box border border-dashed border-base-300 p-6 text-center text-xs text-base-content/60">
+						Belum ada log webhook (pastikan Notification URL merchant sudah diisi).
+					</div>
+				} else {
+					<div class="space-y-3">
+						for _, l := range logs {
+							<div class="rounded-box border border-base-300 bg-base-200/40 p-3.5 space-y-2" x-data="{ openPayload: false }">
+								<div class="flex flex-wrap items-center justify-between gap-2">
+									<div class="flex flex-wrap items-center gap-2 text-xs">
+										if l.IsSuccess {
+											@components.Badge(fmt.Sprintf("HTTP %d", l.ResponseStatus), "success")
+										} else if l.ResponseStatus > 0 {
+											@components.Badge(fmt.Sprintf("HTTP %d", l.ResponseStatus), "destructive")
+										} else {
+											@components.Badge("Network Error", "destructive")
+										}
+										<span class="font-medium">Event: { l.EventStatus }</span>
+										<span class="opacity-40">&bull;</span>
+										<span class="text-base-content/70">Attempt #{ fmt.Sprintf("%d", l.Attempt) }</span>
+										<span class="opacity-40">&bull;</span>
+										<span class="text-base-content/70">{ fmt.Sprintf("%d ms", l.LatencyMs) }</span>
 									</div>
+									<div class="flex items-center gap-2">
+										<span class="text-[11px] text-base-content/60">{ l.CreatedAt.Format("02 Jan 15:04:05") }</span>
+										<button
+											type="button"
+											@click="openPayload = !openPayload"
+											class="btn btn-outline btn-xs"
+										>
+											<span x-text="openPayload ? 'Tutup JSON' : 'Lihat JSON'"></span>
+										</button>
+										<button
+											type="button"
+											hx-post={ fmt.Sprintf("/admin/webhooks/%d/retry", l.ID) }
+											hx-target="#webhook-logs-section"
+											hx-swap="outerHTML"
+											class="btn btn-primary btn-xs"
+										>
+											Retry
+										</button>
+									</div>
+								</div>
+
+								<div class="font-mono text-[11px] text-base-content/70 truncate">POST { l.TargetURL }</div>
+								if l.ErrorMessage != "" {
+									<div class="text-xs text-error">{ l.ErrorMessage }</div>
 								}
+
+								<div x-show="openPayload" x-cloak class="space-y-2 pt-2 border-t border-base-300">
+									<div>
+										<div class="text-[11px] font-medium text-base-content/70 mb-1">Request Payload</div>
+										<pre class="overflow-x-auto rounded-box bg-neutral p-2.5 text-[11px] text-neutral-content font-mono">{ l.RequestPayload }</pre>
+									</div>
+									if l.ResponseBody != "" {
+										<div>
+											<div class="text-[11px] font-medium text-base-content/70 mb-1">Response Body</div>
+											<pre class="overflow-x-auto rounded-box bg-base-200 p-2.5 text-[11px] text-base-content font-mono">{ l.ResponseBody }</pre>
+										</div>
+									}
+								</div>
 							</div>
-						</div>
-					}
-				</div>
-			}
+						}
+					</div>
+				}
+			</div>
 		}
 	</div>
 }

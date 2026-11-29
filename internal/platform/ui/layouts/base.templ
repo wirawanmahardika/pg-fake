@@ -2,28 +2,34 @@ package layouts
 
 templ Base(title string) {
 	<!DOCTYPE html>
-	<html lang="id" class="h-full antialiased">
+	<html lang="id" data-theme="light" class="h-full antialiased">
 		<head>
 			<meta charset="UTF-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 			<title>{ title } — pg-fake</title>
 			<script>
 				(function () {
-					try {
-						var stored = localStorage.getItem('pg_fake_theme');
-						var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-						if (stored === 'dark' || (!stored && prefersDark)) {
+					function applyTheme(theme) {
+						document.documentElement.setAttribute('data-theme', theme);
+						if (theme === 'dark') {
 							document.documentElement.classList.add('dark');
 						} else {
 							document.documentElement.classList.remove('dark');
 						}
+					}
+					try {
+						var stored = localStorage.getItem('pg_fake_theme');
+						var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+						applyTheme(stored === 'dark' || (!stored && prefersDark) ? 'dark' : 'light');
 					} catch (_) {}
 					window.toggleTheme = function () {
-						var isDark = document.documentElement.classList.toggle('dark');
+						var current = document.documentElement.getAttribute('data-theme');
+						var next = current === 'dark' ? 'light' : 'dark';
+						applyTheme(next);
 						try {
-							localStorage.setItem('pg_fake_theme', isDark ? 'dark' : 'light');
+							localStorage.setItem('pg_fake_theme', next);
 						} catch (_) {}
-						return isDark;
+						return next === 'dark';
 					};
 				})();
 			</script>
@@ -31,7 +37,7 @@ templ Base(title string) {
 			<script src="/assets/js/htmx.min.js" defer></script>
 			<script src="/assets/js/alpine.min.js" defer></script>
 		</head>
-		<body class="min-h-full bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50 font-sans transition-colors">
+		<body class="min-h-full bg-base-200 text-base-content font-sans transition-colors">
 			{ children... }
 		</body>
 	</html>
