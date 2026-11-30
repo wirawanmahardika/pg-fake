@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="pg-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="55%" stop-color="#4338ca"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="pg-shine" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#pg-bg)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="url(#pg-shine)" stroke-width="1.5"/>
+  <!-- Stylized Payment Card / Gateway Chip & PG Monogram -->
+  <path d="M16 20C16 17.7909 17.7909 16 20 16H27.5C32.7467 16 36.5 19.3579 36.5 24.2C36.5 29.0421 32.7467 32.4 27.5 32.4H22.2V45C22.2 46.6569 20.8569 48 19.2 48C17.5431 48 16.2 46.6569 16.2 45V20H16ZM22.2 21.4V27H27.1C29.4 27 30.8 25.9 30.8 24.2C30.8 22.5 29.4 21.4 27.1 21.4H22.2Z" fill="#ffffff"/>
+  <!-- Emerald Bolt / Sandbox Spark -->
+  <path d="M43.5 18L34.5 33.5H41.5L38.5 47L49.5 30H42.2L43.5 18Z" fill="#34d399"/>
+</svg>

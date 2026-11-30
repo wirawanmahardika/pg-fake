@@ -129,10 +129,20 @@ func main() {
 	app.Use(recover.New())
 	app.Use(logger.New())
 
-	// Serve embedded static assets (app.css, htmx.min.js, alpine.min.js, snap.js)
+	// Serve embedded static assets (app.css, htmx.min.js, alpine.min.js, snap.js, img/*)
 	app.Use("/assets", filesystem.New(filesystem.Config{
 		Root: http.FS(assets.FS),
 	}))
+
+	// Serve root /favicon.ico to avoid 404s from browser auto-requests
+	app.Get("/favicon.ico", func(c *fiber.Ctx) error {
+		data, err := assets.FS.ReadFile("img/favicon.ico")
+		if err != nil {
+			return c.SendStatus(fiber.StatusNotFound)
+		}
+		c.Set(fiber.HeaderContentType, "image/x-icon")
+		return c.Send(data)
+	})
 
 	// Midtrans-compatible Snap JS endpoint
 	app.Get("/snap/snap.js", func(c *fiber.Ctx) error {
